@@ -151,7 +151,7 @@
    "heroL2": "before you file.",
    "heroSub": "Check VAT and Corporate Tax figures against your documents. See where the numbers differ, which records to review and why.",
    "ctaStart": "Start free →",
-   "ctaNote": "One free return. No card or time limit. On the next screen, choose “Create account”.",
+   "ctaNote": "One free return. No card or time limit.",
    "outcomes": {
     "items": [
      {
@@ -2521,7 +2521,7 @@
    "heroL2": "قبل التقديم.",
    "heroSub": "طابق أرقام ضريبة القيمة المضافة وضريبة الشركات مع مستنداتك. اعرف أين يظهر الفرق، وما سببه، وأيّ مستند يحتاج إلى مراجعة.",
    "ctaStart": "ابدأ مجاناً ←",
-   "ctaNote": "إقرار مجاني بلا بطاقة أو حد زمني. في الشاشة التالية اختر «العربية» ثم «إنشاء حساب».",
+   "ctaNote": "إقرار مجاني بلا بطاقة أو حد زمني.",
    "outcomes": {
     "items": [
      {
