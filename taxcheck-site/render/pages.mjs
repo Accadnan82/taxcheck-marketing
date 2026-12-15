@@ -195,7 +195,7 @@ export function renderPricing({ lang, t, x, data }) {
   const bankOn = !!assertBankIban((data.bank || {}).iban);
   const sv = p.service;
   const plan = (pl, index) => `
-<div class="plan ${pl.pop ? 'pop' : ''} rv" data-rv>
+<div id="plan-${index}" style="scroll-margin-top:100px" class="plan ${pl.pop ? 'pop' : ''} rv" data-rv>
   ${pl.pop ? `<span class="ribbon">${esc(p.popular)}</span>` : pl.tag ? `<span class="tag teal">${esc(pl.tag)}</span>` : ''}
   <div><h3>${esc(pl.name)}</h3><p class="d">${esc(pl.d)}</p></div>
   <div class="price"><span class="amt">${esc(pl.pm)}</span>${pl.per ? `<span class="per">${esc(pl.per)}</span>` : ''}</div>
@@ -203,12 +203,18 @@ export function renderPricing({ lang, t, x, data }) {
   ${pl.wa
     ? `<a class="btn btn-gold btn-lg" href="${href(lang,'contact')}?plan=${['','Basic','Professional','Firm'][index]}#contactForm">${lang === 'ar' ? 'اطلب الاشتراك' : 'Request subscription'} · ${esc(pl.name)}</a>
        <a class="btn btn-ghost" href="https://wa.me/${PHONE_E164}?text=${encodeURIComponent(pl.wa)}" rel="noopener" target="_blank">${icons.wa(16)} ${esc(p.ctaWa)} ${esc(pl.name)}</a>`
-    : `<a class="btn btn-gold btn-lg" href="${APP_URL}">${esc(p.cta)} ${esc(pl.name)} ${icons.arrow(16)}</a>`}${!pl.wa ? `<span class="ziina">${lang === 'ar' ? 'اختر «العربية» وأدخل بريدك وكلمة المرور. راجع الشروط والخصوصية، وإذا وافقت عليهما حدّد المربّع واضغط «إنشاء حساب».' : 'Enter your email and password. Review the terms and privacy policy. If you agree, tick the box and choose “Create account”.'}</span>` : ''}${pl.foot ? `<span class="ziina">${esc(pl.foot)}</span>` : ''}
+    : `<a class="btn btn-gold btn-lg" href="${APP_URL}">${esc(p.cta)} ${esc(pl.name)} ${icons.arrow(16)}</a>`}${!pl.wa ? `<span class="ziina">${lang === 'ar' ? 'أدخل بريدك وكلمة المرور لإنشاء حسابك المجاني.' : 'Create your free account with an email and password.'}</span>` : ''}${pl.foot ? `<span class="ziina">${esc(pl.foot)}</span>` : ''}
 </div>`;
   const comp = p.compRows.map((r) => `<tr><td>${esc(r.l)}</td>${r.v.map((v) => `<td class="num" style="text-align:start">${esc(v)}</td>`).join('')}</tr>`).join('');
   return pageHero({ kicker: p.kicker, title: esc(p.title), sub: p.sub }) + `
 <section style="padding-top:24px">
   <div class="wrap">
+    <nav aria-label="${lang === 'ar' ? 'اختيار الباقة' : 'Find a plan'}" style="max-width:900px;margin:0 auto 24px">
+      <h2 style="font-size:1.2rem;margin-bottom:12px">${lang === 'ar' ? 'كم مكلّفاً تدير؟' : 'How many taxpayers do you manage?'}</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        ${p.plans.slice(1).map((pl,i)=>`<a class="btn btn-ghost" href="#plan-${i+1}">${(lang==='ar'?['واحد، إقرارات متعددة','من 2 إلى 5','أكثر من 5']:['One, multiple returns','2 to 5','More than 5'])[i]} · ${esc(pl.name)}</a>`).join('')}
+      </div>
+    </nav>
     <div class="plans">${p.plans.map(plan).join('')}</div>
     ${p.howToPay ? `<p class="note rv" data-rv style="text-align:center;margin-top:20px">${esc(bankOn && p.howToPayBank ? p.howToPayBank : p.howToPay)}</p>` : ''}
   </div>
