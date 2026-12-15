@@ -147,11 +147,11 @@
    "tp6": "M. Haddad"
   },
   "home": {
-   "heroL1": "Catch the errors",
-   "heroL2": "while they’re still free to fix.",
-   "heroSub": "Upload your documents. TaxCheck reads every one, checks the figures against UAE VAT and Corporate Tax rules, and builds your return — showing which document produced each number, and flagging what doesn’t reconcile instead of fixing it quietly. Both taxes, in Arabic and English.",
+   "heroL1": "Review your UAE tax return",
+   "heroL2": "before you file.",
+   "heroSub": "Check VAT and Corporate Tax figures against your documents. See where the numbers differ, which records to review and why.",
    "ctaStart": "Start free →",
-   "ctaNote": "One complete return, free. No card, no time limit.",
+   "ctaNote": "One free return. No card or time limit. On the next screen, choose “Create account”.",
    "outcomes": {
     "items": [
      {
@@ -159,12 +159,12 @@
       "p": "Every box traces back to the invoices behind it. When the FTA asks, you have the answer — not a search through folders."
      },
      {
-      "h": "Hours back on every return.",
-      "p": "No re-typing invoices into spreadsheets. Twenty documents read in about a minute, then you review what was flagged."
+      "h": "Check extracted figures.",
+      "p": "Compare invoice amounts with the figures in your draft return."
      },
      {
-      "h": "It never corrects a number quietly.",
-      "p": "When a figure doesn’t reconcile you see both numbers and a flag — never a silent fix. It will refuse to invent an exchange rate rather than guess one. On our first real batch of invoices: zero silent errors."
+      "h": "You decide what changes.",
+      "p": "Review flagged differences before changing the return."
      }
     ]
    },
@@ -177,15 +177,15 @@
      },
      {
       "q": "Can I trust AI with tax figures?",
-      "a": "It does not calculate — it reads. Every figure is copied exactly as printed on the document, then recomputed and cross-checked by our engine. When something does not reconcile, you get a flag showing both numbers — never a silent correction. It will refuse to invent an exchange rate rather than guess one."
+      "a": "Compare extracted amounts with your invoices. The review flags discrepancies for you to investigate before filing."
      },
      {
       "q": "What happens when it gets something wrong?",
-      "a": "It tells you. On our first real batch of 19 invoices, 16 were read perfectly and all three hard cases — a USD export, an invoice split across two pages, and a duplicate from an older batch — were flagged for review. Zero silent errors. That last number is the one that matters."
+      "a": "Check the figure against the source document and correct the draft if needed. A check cannot guarantee that every error will be caught."
      },
      {
       "q": "What does it cost?",
-      "a": "Your first complete return is free — no card, and no countdown running while you find the documents. After that, plans start at AED 750 a year for one company, from 1 October 2026. A single late Corporate Tax return costs more than that in penalties before you count the tax."
+      "a": "Your first return is free. Paid plans start at AED 750 per year for one taxpayer."
      },
      {
       "q": "Does it replace my accountant?",
@@ -402,7 +402,7 @@
      "med": "Book a walkthrough of the flagged areas with your data.",
      "high": "Request a demo this week and bring your latest return data."
     },
-    "ctaReport": "Email me this as a report",
+    "ctaReport": "Download summary (.txt)",
     "ctaDemo": "Request a demo",
     "restart": "Start over",
     "note": "This result is preliminary and illustrative. It is not tax advice and does not assess your actual filings."
@@ -601,7 +601,7 @@
    "pricingPrev": {
     "kicker": "10 · Pricing",
     "title": "Start free. Pay when it is worth paying for.",
-    "note": "Your first complete return is free, with no card and no time limit. Plans from AED 750 a year start on 1 October 2026.",
+    "note": "Your first complete return is free, with no card and no time limit. Plans from AED 750 a year.",
     "link": "Details"
    },
    "faq": {
@@ -632,7 +632,7 @@
    },
    "close": {
     "title": "See your risks before the FTA does",
-    "sub": "Run the free risk check, or bring your latest return data to a 30-minute demo."
+    "sub": "Run the free risk check or request a 30-minute demo with sample data."
    },
    "ftrTag": "UAE Corporate Tax & VAT compliance software",
    "seoTitle": "UAE Corporate Tax & VAT return software — catch errors before you file",
@@ -1567,7 +1567,7 @@
    "actExport": "Export client report",
    "exportDone": "Report queued — check your email in a minute.",
    "empty": "No taxpayers match this filter.",
-   "calTitle": "Return calendar — next 90 days",
+   "calTitle": "Sample return calendar · 2026",
    "workflow": [
     {
      "h": "Team workflow",
@@ -1607,7 +1607,7 @@
      "v": "3"
     }
    ],
-   "deadlinesTitle": "Upcoming deadlines",
+   "deadlinesTitle": "Sample deadlines",
    "findingsTitle": "Findings by severity",
    "sevRows": [
     {
@@ -1629,8 +1629,8 @@
   },
   "pricing": {
    "kicker": "Pricing",
-   "title": "One late return costs more than any plan here",
-   "sub": "Plans start 1 October 2026. Every plan covers VAT 201 and Corporate Tax, in Arabic and English, with every finding cited to its article.",
+   "title": "Choose a plan by number of taxpayers",
+   "sub": "Every plan covers VAT 201 and Corporate Tax, in Arabic and English, with every finding cited to its article.",
    "monthly": "Monthly",
    "annual": "Annual",
    "save": "",
@@ -1679,7 +1679,7 @@
       "AI Tax Assistant — 20 queries a day",
       "Email support"
      ],
-     "foot": "Billed yearly. Starts 1 October 2026.",
+     "foot": "Billed yearly.",
      "wa": "Hello, I would like to subscribe to the Basic plan (AED 750 per year)."
     },
     {
@@ -1700,7 +1700,7 @@
       "Priority email support",
       "Founding price locked for life"
      ],
-     "foot": "Billed yearly. Starts 1 October 2026.",
+     "foot": "Billed yearly.",
      "wa": "Hello, I would like to subscribe to the Professional plan (AED 1,500 per year)."
     },
     {
@@ -1721,7 +1721,7 @@
       "25% off every Pre-Filing Review",
       "Priority support on email and WhatsApp"
      ],
-     "foot": "Billed yearly. Starts 1 October 2026.",
+     "foot": "Billed yearly.",
      "wa": "Hello, I would like to subscribe to the Firm plan (AED 3,000 per year)."
     }
    ],
@@ -1852,7 +1852,7 @@
      ]
     }
    ],
-   "note": "Prices are per organisation, per year, and take effect on 1 October 2026. The Free plan has no card and no time limit — it covers one complete return. The Pre-Filing Review is a separate service, delivered as a written report, and is not a filing.",
+   "note": "Prices are per organisation, per year. The Free plan has no card and no time limit — it covers one complete return. The Pre-Filing Review is a separate service, delivered as a written report, and is not a filing.",
    "service": {
     "id": "review",
     "name": "Pre-Filing Review",
@@ -1873,11 +1873,11 @@
    },
    "serviceKicker": "Reviewed by a person",
    "ctaWa": "Subscribe to",
-   "howToPay": "Subscribing goes through WhatsApp: we confirm your company details, send a secure payment link, then activate your account.",
-   "howToPayBank": "Subscribing goes through WhatsApp: we confirm your company details and send your invoice, you pay by bank transfer or a secure payment link, and we activate your account.",
+   "howToPay": "Request a plan here or on WhatsApp. We confirm your company details and send a secure payment link. Your account is activated after payment.",
+   "howToPayBank": "Request a plan here or on WhatsApp. We confirm your company details and send an invoice. Pay by bank transfer or secure link to activate your account.",
    "bank": {
     "title": "Pay by bank transfer",
-    "lead": "Message us on WhatsApp first: we confirm your plan and send your invoice. Then transfer the amount in AED and put the invoice number in the payment reference. We activate your account as soon as the transfer arrives.",
+    "lead": "Request your plan first. We confirm your plan and send your invoice. Then transfer the amount in AED and put the invoice number in the payment reference. We activate your account as soon as the transfer arrives.",
     "labels": {
      "beneficiary": "Beneficiary",
      "bank": "Bank",
@@ -1893,8 +1893,8 @@
   },
   "demo": {
    "kicker": "Request a Demo",
-   "title": "30 minutes, your data if you like",
-   "sub": "A working session, not a slideshow. Tell us your setup and pick a time.",
+   "title": "See a return review in 30 minutes",
+   "sub": "We’ll use sample documents. Request a session and we’ll agree a time by email.",
    "fields": {
     "name": {
      "l": "Full name",
@@ -1940,8 +1940,7 @@
      "Services"
     ]
    },
-   "slotL": "Preferred meeting time (GST)",
-   "submit": "Book the demo",
+   "submit": "Request a demo",
    "errs": {
     "name": "Please enter your name.",
     "email": "Please enter a valid work email.",
@@ -1949,31 +1948,11 @@
     "company": "Please enter your company.",
     "slot": "Please pick a meeting time."
    },
-   "days": [
-    {
-     "d": "Sun",
-     "dd": "10 Aug"
-    },
-    {
-     "d": "Mon",
-     "dd": "11 Aug"
-    },
-    {
-     "d": "Tue",
-     "dd": "12 Aug"
-    }
-   ],
-   "times": [
-    "09:30",
-    "11:00",
-    "14:00",
-    "16:30"
-   ],
    "success": {
-    "title": "Demo booked",
-    "p": "A calendar invitation is on its way to",
-    "p2": "Bring a recent return or trial balance if you would like the session run on your own data.",
-    "another": "Book another"
+    "title": "Request received",
+    "p": "We’ll contact you to arrange a time at",
+    "p2": "Your appointment is not yet confirmed.",
+    "another": "New request"
    }
   },
   "einv": {
@@ -2097,7 +2076,7 @@
   },
   "contact": {
    "kicker": "Contact",
-   "title": "Talk to a person",
+   "title": "Talk to us",
    "sub": "Questions about the product, services, or a partnership — we answer within one business day.",
    "cells": [
     {
@@ -2117,8 +2096,8 @@
     "name": "Name",
     "email": "Email",
     "msg": "Message",
-    "send": "Send message",
-    "sent": "Message sent — we will reply within one business day.",
+    "send": "Send request",
+    "sent": "We received your request",
     "err": "Please complete all fields."
    }
   },
@@ -2204,15 +2183,15 @@
   "legalEntity": "TaxCheck is operated by Finsuite technologies, a sole establishment licensed in Dubai under professional licence 1653679 issued by the Department of Economy and Tourism.",
   "challenge": {
    "seoTitle": "UAE Corporate Tax Challenge: find the 8 errors",
-   "seoDesc": "A UAE Corporate Tax return with 8 hidden errors. Find them, work out the right tax and send your answers by 25 October 2026. Free, no signup.",
+   "seoDesc": "Practise on a fictional return with eight errors. The original contest has ended.",
    "kicker": "Corporate Tax Challenge #1",
    "h1Html": "This return has <span class=\"hl\">8 errors</span>. How many can you find?",
-   "sub": "A UAE Corporate Tax return, prepared and ready to file. Read it the way a reviewer would, then send us your answers. Free, no signup.",
+   "sub": "Practise on a fictional return with eight errors. The original contest has ended.",
    "pdf": "/challenge/taxcheck-ct-challenge-1-en.pdf",
    "pdfLabel": "Download the challenge (PDF)",
    "sendLabel": "Send your answers",
    "mailto": "mailto:info@taxcheck.ae?subject=Corporate%20Tax%20Challenge%20%231",
-   "status": "Open · entries close Sunday 25 October 2026 · answers Tuesday 27 October 2026",
+   "status": "Archived · Entries closed on 25 October 2026",
    "factsH": "What the preparer's file says",
    "factsK": "1 · The company",
    "profile": [
@@ -2538,11 +2517,11 @@
    "tp6": "م. حداد"
   },
   "home": {
-   "heroL1": "اكتشف الخطأ",
-   "heroL2": "وهو ما زال مجانياً.",
-   "heroSub": "ارفع مستنداتك. يقرأ TaxCheck كل واحد منها، ويدقّق الأرقام مقابل قواعد ضريبة القيمة المضافة وضريبة الشركات في الإمارات، ويبني إقرارك — ويريك أي مستند وراء كل رقم، ويشير إلى ما لا يتطابق بدل أن يصلحه بصمت. الضريبتان معاً، بالعربية والإنجليزية.",
+   "heroL1": "راجع إقرارك الضريبي",
+   "heroL2": "قبل التقديم.",
+   "heroSub": "طابق أرقام ضريبة القيمة المضافة وضريبة الشركات مع مستنداتك. اعرف أين يظهر الفرق، وما سببه، وأيّ مستند يحتاج إلى مراجعة.",
    "ctaStart": "ابدأ مجاناً ←",
-   "ctaNote": "إقرار كامل واحد مجاناً. بلا بطاقة، وبلا مدة محددة.",
+   "ctaNote": "إقرار مجاني بلا بطاقة أو حد زمني. في الشاشة التالية اختر «العربية» ثم «إنشاء حساب».",
    "outcomes": {
     "items": [
      {
@@ -2550,12 +2529,12 @@
       "p": "كل خانة تعود إلى الفواتير التي كوّنتها. وحين تسأل الهيئة، يكون الجواب جاهزاً — لا بحثاً في المجلدات."
      },
      {
-      "h": "ساعات تعود إليك في كل إقرار.",
-      "p": "لا إعادة إدخال للفواتير في جداول. عشرون مستنداً تُقرأ في نحو دقيقة، ثم تراجع ما رُفع لك كعلم فقط."
+      "h": "راجع الأرقام المستخرجة.",
+      "p": "قارن مبالغ الفواتير بالأرقام الواردة في مسوّدة الإقرار."
      },
      {
-      "h": "لا يصلح رقماً بصمت أبداً.",
-      "p": "حين لا يتطابق رقم ترى الرقمين معاً وإشارة — لا تصحيحاً صامتاً. ويرفض أن يخترع سعر صرف بدل أن يخمّنه. في أول دفعة فواتير حقيقية: صفر أخطاء صامتة."
+      "h": "القرار لك قبل التعديل.",
+      "p": "تحقّق من الفروقات قبل تعديل بيانات الإقرار."
      }
     ]
    },
@@ -2568,15 +2547,15 @@
      },
      {
       "q": "هل أثق بالذكاء الاصطناعي في الأرقام الضريبية؟",
-      "a": "هو لا يحسب — بل يقرأ. كل رقم يُنسخ كما هو مطبوع على المستند تماماً، ثم يُعاد احتسابه ومطابقته في محرّكنا. وحين لا تتطابق الأرقام، يظهر لك علم يعرض الرقمين معاً — لا تصحيح صامت أبداً. وهو يرفض أن يخترع سعر صرف بدل أن يخمّنه."
+      "a": "قارن المبالغ المستخرجة بالفواتير الأصلية. يلفت البرنامج انتباهك إلى الفروقات لتراجعها قبل تقديم الإقرار."
      },
      {
       "q": "ماذا يحدث حين يخطئ؟",
-      "a": "يخبرك. في أول دفعة حقيقية من ١٩ فاتورة، قُرئت ١٦ منها بلا خطأ واحد، ورُفعت الحالات الصعبة الثلاث كلها للمراجعة — تصدير بالدولار، وفاتورة على صفحتين، ونسخة مكررة من دفعة أقدم. صفر أخطاء صامتة. وهذا الرقم الأخير هو المهم."
+      "a": "راجع الرقم في المستند الأصلي وعدّل المسوّدة عند الحاجة. لا يضمن الفحص اكتشاف كل الأخطاء."
      },
      {
       "q": "كم يكلّف؟",
-      "a": "إقرارك الكامل الأول مجاني — بلا بطاقة، وبلا عدّاد يركض بينما تجمع مستنداتك. بعدها تبدأ الخطط من 750 درهماً سنوياً لشركة واحدة، اعتباراً من 1 أكتوبر 2026. وإقرار ضريبة شركات متأخر واحد يكلّف غرامات أكثر من ذلك قبل أن تحسب الضريبة نفسها."
+      "a": "إقرارك الأول مجاني. تبدأ الخطط المدفوعة من 750 درهماً سنوياً لخاضع ضريبي واحد."
      },
      {
       "q": "هل يحل محل محاسبي؟",
@@ -2793,7 +2772,7 @@
      "med": "احجز جلسة لمراجعة المجالات المحددة ببياناتك.",
      "high": "اطلب عرضاً تجريبياً هذا الأسبوع وأحضر بيانات آخر إقرار."
     },
-    "ctaReport": "أرسلوا لي النتيجة كتقرير",
+    "ctaReport": "تنزيل الملخّص (TXT)",
     "ctaDemo": "ابدأ مجاناً",
     "restart": "إعادة البدء",
     "note": "هذه النتيجة أولية ولأغراض التوضيح، وليست استشارة ضريبية ولا تقييماً لإقراراتك الفعلية."
@@ -2992,7 +2971,7 @@
    "pricingPrev": {
     "kicker": "10 · الأسعار",
     "title": "ابدأ مجاناً. وادفع حين يستحقّ الدفع.",
-    "note": "إقرارك الكامل الأول مجاني، بلا بطاقة وبلا مدة محددة. والخطط من 750 درهماً سنوياً تبدأ في 1 أكتوبر 2026.",
+    "note": "إقرارك الكامل الأول مجاني، بلا بطاقة وبلا مدة محددة. والخطط من 750 درهماً سنوياً",
     "link": "التفاصيل"
    },
    "faq": {
@@ -3023,7 +3002,7 @@
    },
    "close": {
     "title": "اكتشف مخاطرك قبل أن تكتشفها الهيئة",
-    "sub": "أجرِ فحص المخاطر المجاني، أو أحضر بيانات آخر إقرار إلى عرض تجريبي مدته 30 دقيقة."
+    "sub": "افحص مخاطرك مجاناً أو اطلب عرضاً تجريبياً ببيانات افتراضية."
    },
    "ftrTag": "برنامج امتثال لضريبة الشركات والقيمة المضافة في الإمارات",
    "seoTitle": "برنامج إقرارات ضريبة الشركات والقيمة المضافة في الإمارات — اكتشف الخطأ قبل التقديم",
@@ -3958,7 +3937,7 @@
    "actExport": "تصدير تقرير للعميل",
    "exportDone": "التقرير قيد الإعداد — راجع بريدك خلال دقيقة.",
    "empty": "لا يطابق أي خاضع للضريبة هذا الفلتر.",
-   "calTitle": "تقويم الإقرارات — التسعون يوماً القادمة",
+   "calTitle": "مثال لتقويم الإقرارات لعام 2026",
    "workflow": [
     {
      "h": "سير عمل الفريق",
@@ -3998,7 +3977,7 @@
      "v": "3"
     }
    ],
-   "deadlinesTitle": "المواعيد القادمة",
+   "deadlinesTitle": "أمثلة على المواعيد",
    "findingsTitle": "الملاحظات حسب الخطورة",
    "sevRows": [
     {
@@ -4020,8 +3999,8 @@
   },
   "pricing": {
    "kicker": "الأسعار",
-   "title": "إقرار متأخر واحد يكلّف أكثر من أي خطة هنا",
-   "sub": "الخطط تبدأ في 1 أكتوبر 2026. كل خطة تغطّي إقرار القيمة المضافة وإقرار ضريبة الشركات، بالعربية والإنجليزية، وكل ملاحظة مسندة إلى مادتها.",
+   "title": "اختر خطتك حسب عدد الخاضعين للضريبة",
+   "sub": "كل خطة تغطّي إقرار القيمة المضافة وإقرار ضريبة الشركات، بالعربية والإنجليزية، وكل ملاحظة مسندة إلى مادتها.",
    "monthly": "شهري",
    "annual": "سنوي",
    "save": "",
@@ -4070,7 +4049,7 @@
       "المساعد الضريبي الذكي — 20 استعلاماً يومياً",
       "دعم عبر البريد"
      ],
-     "foot": "فوترة سنوية. تبدأ في 1 أكتوبر 2026.",
+     "foot": "فوترة سنوية.",
      "wa": "مرحباً، أريد الاشتراك في خطة الأساسية (750 درهم سنوياً)."
     },
     {
@@ -4091,7 +4070,7 @@
       "دعم ذو أولوية عبر البريد",
       "سعر التأسيس مثبّت مدى الاشتراك"
      ],
-     "foot": "فوترة سنوية. تبدأ في 1 أكتوبر 2026.",
+     "foot": "فوترة سنوية.",
      "wa": "مرحباً، أريد الاشتراك في خطة الاحترافية (1,500 درهم سنوياً)."
     },
     {
@@ -4112,7 +4091,7 @@
       "خصم 25% على مراجعة ما قبل التقديم",
       "دعم ذو أولوية عبر البريد والواتساب"
      ],
-     "foot": "فوترة سنوية. تبدأ في 1 أكتوبر 2026.",
+     "foot": "فوترة سنوية.",
      "wa": "مرحباً، أريد الاشتراك في خطة المكاتب (3,000 درهم سنوياً)."
     }
    ],
@@ -4243,7 +4222,7 @@
      ]
     }
    ],
-   "note": "الأسعار للمنشأة سنوياً، وتسري من 1 أكتوبر 2026. الخطة المجانية بلا بطاقة وبلا مدة محددة — تغطّي إقراراً كاملاً واحداً. ومراجعة ما قبل التقديم خدمة منفصلة تُسلّم تقريراً مكتوباً، وليست تقديماً.",
+   "note": "الأسعار للمنشأة سنوياً. الخطة المجانية بلا بطاقة وبلا مدة محددة — تغطّي إقراراً كاملاً واحداً. ومراجعة ما قبل التقديم خدمة منفصلة تُسلّم تقريراً مكتوباً، وليست تقديماً.",
    "service": {
     "id": "review",
     "name": "مراجعة ما قبل التقديم",
@@ -4264,11 +4243,11 @@
    },
    "serviceKicker": "يراجعها إنسان",
    "ctaWa": "اشترك بـ",
-   "howToPay": "الاشتراك عبر واتساب: نتحقق من بيانات شركتك، ونرسل لك رابط دفع آمن، ثم نفعّل حسابك.",
-   "howToPayBank": "الاشتراك عبر واتساب: نتحقق من بيانات شركتك ونرسل لك الفاتورة، ثم تدفع بتحويل بنكي أو برابط دفع آمن، ونفعّل حسابك.",
+   "howToPay": "اطلب الاشتراك هنا أو عبر واتساب. نتحقق من بيانات شركتك، ونرسل لك رابط دفع آمن، ثم نفعّل حسابك.",
+   "howToPayBank": "اطلب الاشتراك هنا أو عبر واتساب. نتحقق من بيانات شركتك ونرسل لك الفاتورة، ثم تدفع بتحويل بنكي أو برابط دفع آمن، ونفعّل حسابك.",
    "bank": {
     "title": "الدفع بتحويل بنكي",
-    "lead": "راسلنا على واتساب أولاً: نؤكد خطتك ونرسل لك الفاتورة. ثم حوّل المبلغ بالدرهم واكتب رقم الفاتورة في مرجع التحويل. نفعّل حسابك فور وصول التحويل.",
+    "lead": "اطلب الاشتراك أولاً. نؤكد خطتك ونرسل لك الفاتورة. ثم حوّل المبلغ بالدرهم واكتب رقم الفاتورة في مرجع التحويل. نفعّل حسابك فور وصول التحويل.",
     "labels": {
      "beneficiary": "المستفيد",
      "bank": "البنك",
@@ -4284,8 +4263,8 @@
   },
   "demo": {
    "kicker": "اطلب عرضاً تجريبياً",
-   "title": "30 دقيقة، وببياناتك إن شئت",
-   "sub": "جلسة عمل لا عرض شرائح. أخبرنا عن وضعك واختر وقتاً.",
+   "title": "شاهد مراجعة إقرار ضريبي في 30 دقيقة",
+   "sub": "نستخدم بيانات تجريبية دون الحاجة لمستنداتك. أرسل طلبك وسنتواصل معك بالبريد لتحديد الموعد.",
    "fields": {
     "name": {
      "l": "الاسم الكامل",
@@ -4331,8 +4310,7 @@
      "الخدمات"
     ]
    },
-   "slotL": "الوقت المفضل للاجتماع (بتوقيت الخليج)",
-   "submit": "احجز العرض",
+   "submit": "أرسل طلب العرض",
    "errs": {
     "name": "يرجى إدخال اسمك.",
     "email": "يرجى إدخال بريد مهني صحيح.",
@@ -4340,31 +4318,11 @@
     "company": "يرجى إدخال اسم الشركة.",
     "slot": "يرجى اختيار وقت للاجتماع."
    },
-   "days": [
-    {
-     "d": "الأحد",
-     "dd": "10 أغسطس"
-    },
-    {
-     "d": "الاثنين",
-     "dd": "11 أغسطس"
-    },
-    {
-     "d": "الثلاثاء",
-     "dd": "12 أغسطس"
-    }
-   ],
-   "times": [
-    "09:30",
-    "11:00",
-    "14:00",
-    "16:30"
-   ],
    "success": {
-    "title": "تم حجز العرض",
-    "p": "دعوة التقويم في طريقها إلى",
-    "p2": "أحضر إقراراً حديثاً أو ميزان مراجعة إذا رغبت بأن تُدار الجلسة ببياناتك.",
-    "another": "حجز آخر"
+    "title": "استلمنا طلبك",
+    "p": "سننسّق الموعد عبر",
+    "p2": "سنؤكد الموعد بعد الاتفاق عليه.",
+    "another": "طلب جديد"
    }
   },
   "einv": {
@@ -4488,7 +4446,7 @@
   },
   "contact": {
    "kicker": "اتصل بنا",
-   "title": "تحدث إلى إنسان",
+   "title": "تحدّث إلينا",
    "sub": "أسئلة عن المنتج أو الخدمات أو شراكة — نرد خلال يوم عمل واحد.",
    "cells": [
     {
@@ -4508,8 +4466,8 @@
     "name": "الاسم",
     "email": "البريد",
     "msg": "الرسالة",
-    "send": "أرسل الرسالة",
-    "sent": "أُرسلت الرسالة — سنرد خلال يوم عمل واحد.",
+    "send": "إرسال الطلب",
+    "sent": "استلمنا طلبك",
     "err": "يرجى تعبئة جميع الحقول."
    }
   },
@@ -4595,15 +4553,15 @@
   "legalEntity": "يُشغّل TaxCheck مؤسسة فين سويت للتكنولوجيا، مؤسسة فردية مرخّصة في دبي بموجب الرخصة المهنية رقم 1653679 الصادرة عن دائرة الاقتصاد والسياحة.",
   "challenge": {
    "seoTitle": "تحدّي ضريبة الشركات: هل تكتشف الأخطاء الثمانية؟",
-   "seoDesc": "إقرار ضريبة شركات إماراتي فيه 8 أخطاء مخفية. اكتشفها، احسب الضريبة الصحيحة، وأرسل إجاباتك قبل 25 أكتوبر 2026. مجاني وبلا تسجيل.",
+   "seoDesc": "تدرّب على إقرار افتراضي فيه ثمانية أخطاء. انتهت المسابقة الأصلية.",
    "kicker": "تحدّي ضريبة الشركات #1",
    "h1Html": "في هذا الإقرار <span class=\"hl\">8 أخطاء</span>. كم خطأً تستطيع أن تكتشف؟",
-   "sub": "إقرار ضريبة شركات إماراتي، مُعدّ وجاهز للتقديم. اقرأه بعين المراجِع، ثم أرسل لنا إجاباتك. مجاني وبلا تسجيل.",
+   "sub": "تدرّب على إقرار افتراضي فيه ثمانية أخطاء. انتهت المسابقة الأصلية.",
    "pdf": "/challenge/taxcheck-ct-challenge-1-ar.pdf",
    "pdfLabel": "حمّل التحدي (PDF)",
    "sendLabel": "أرسل إجاباتك",
    "mailto": "mailto:info@taxcheck.ae?subject=%D8%AA%D8%AD%D8%AF%D9%91%D9%8A%20%D8%B6%D8%B1%D9%8A%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%231",
-   "status": "مفتوح · آخر موعد للمشاركة الأحد 25 أكتوبر 2026 · الإجابات الثلاثاء 27 أكتوبر 2026",
+   "status": "مؤرشف • انتهى استقبال المشاركات في 25 أكتوبر 2026",
    "factsH": "ماذا يقول ملف المُعِدّ",
    "factsK": "1 · الشركة",
    "profile": [
