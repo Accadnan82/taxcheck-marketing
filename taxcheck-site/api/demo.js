@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { Resend } from "resend";
 
 /**
@@ -9,9 +10,9 @@ import { Resend } from "resend";
  * Required body fields:
  * - name: string
  * - email: string
- * - phone: string
  *
  * Optional body fields:
+ * - phone: string
  * - company: string
  * - message: string
  *
@@ -80,7 +81,7 @@ async function syncLeadToHubSpotContact(leadData, hubspotToken) {
       email: leadData.email,
       firstname: firstname,
       lastname: lastname,
-      phone: leadData.phone,
+      ...(leadData.phone ? { phone: leadData.phone } : {}),
     };
 
     if (leadData.company) {
@@ -150,7 +151,9 @@ async function createHubSpotDeal(
 ) {
   try {
     const dealLabel = leadData.company || leadData.name;
-    const dealName = `TaxCheck Demo Request - ${dealLabel}`;
+    const dealName = leadData.kind === "subscription"
+      ? `TaxCheck Subscription - ${leadData.plan} - ${dealLabel}`
+      : `TaxCheck Demo Request - ${dealLabel}`;
 
     const dealProperties = {
       dealname: dealName,
@@ -209,6 +212,33 @@ async function createHubSpotDeal(
   }
 }
 
+// The receipt never reflects visitor-supplied text, names or links.
+async function receipt(key, from, email, kind, lang) {
+  const ar = lang === "ar";
+  const copy = {
+    demo: ar ? ["استلمنا طلب العرض", "سنتواصل معك عبر البريد لتحديد موعد العرض. لم يتم حجز موعد بعد."]
+             : ["Demo request received", "We’ll email you to arrange a time. Your demo is not booked yet."],
+    contact: ar ? ["استلمنا رسالتك", "سيراجع فريقنا رسالتك ويرد على هذا البريد."]
+                : ["Message received", "Our team will review your message and respond by email."],
+    subscription: ar ? ["استلمنا طلب الاشتراك", "سنتواصل معك لتأكيد الباقة وإرسال الفاتورة. لم يتم تحصيل أي مبلغ أو تفعيل الاشتراك."]
+                     : ["Subscription request received", "We’ll confirm the plan and send an invoice. No payment or activation has taken place."]
+  }[kind];
+  const recipient = email.toLowerCase();
+  const hash = createHash("sha256").update(recipient).digest("hex");
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST", signal: AbortSignal.timeout(5000),
+      headers: { Authorization: "Bearer " + key, "Content-Type": "application/json",
+        "Idempotency-Key": "receipt/" + kind + "/" + hash + "/" + Math.floor(Date.now()/3600000) },
+      body: JSON.stringify({ from, to: [recipient], reply_to: "info@taxcheck.ae",
+        subject: "TaxCheck | " + copy[0], text: copy[1] + "\n\nTaxCheck UAE\ninfo@taxcheck.ae" })
+    });
+    if (response.ok && (await response.json()).id) return true;
+    console.error("Receipt not accepted", kind, response.status);
+  } catch { console.error("Receipt could not be confirmed", kind); }
+  return false;
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -224,17 +254,23 @@ export default async function handler(req, res) {
   const HUBSPOT_STAGE_ID =
     process.env.HUBSPOT_STAGE_NEW_DEMO || process.env.HUBSPOTSTAGE;
 
-  const { name, email, phone, company = "", message = "" } = req.body;
+  const { name, email, phone = "", company = "", message = "", kind: submittedKind = "demo", lang = "en", plan = "", website = "" } = req.body || {};
+  const kind = submittedKind === "contact" && plan ? "subscription" : submittedKind;
 
-  if (!name || !email || !phone) {
+  if (typeof name !== "string" || !name.trim() || typeof email !== "string" || !email.trim()) {
     return res.status(400).json({
-      error: "Missing required fields: name, email, phone",
+      error: "Missing required fields: name, email",
     });
   }
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
-    return res.status(400).json({ error: "Invalid email format" });
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/;
+  if (!["demo","contact","subscription"].includes(kind) || !["ar","en"].includes(lang) ||
+      website || !emailRegex.test(email) || email.length > 254 || name.length > 120 ||
+      ![phone,company,message].every(v => typeof v === "string") ||
+      /[\r\n]/.test(name + company + phone) || phone.length > 40 || company.length > 180 ||
+      message.length > 3000 || (kind === "contact" && !message.trim()) ||
+      (kind === "subscription" && !["Basic","Professional","Firm"].includes(plan))) {
+    return res.status(400).json({error:"Invalid submission"});
   }
 
   if (!RESEND_API_KEY) {
@@ -265,11 +301,13 @@ export default async function handler(req, res) {
       second: "2-digit",
     });
 
-    const emailSubject = "New TaxCheck Demo Request";
+    const emailSubject = {demo:"New TaxCheck Demo Request", contact:"New TaxCheck Contact Message",
+      subscription:"New TaxCheck Subscription Request"}[kind];
     const emailBody = `
 Dear TaxCheck Team,
 
-A new demo request has been submitted from the website.
+${emailSubject} (${lang})
+${kind === "subscription" ? "Plan: " + plan : ""}
 
 **Submission Details:**
 
@@ -309,6 +347,11 @@ This is an automated message from your TaxCheck marketing website.
       });
     }
 
+    const confirmation = receipt(RESEND_API_KEY, DEMO_FROM_EMAIL, email, kind, lang);
+    if (kind === "contact") {
+      return res.status(200).json({success:true, confirmationSent:await confirmation});
+    }
+
     let crmSynced = false;
     let dealCreated = false;
     let syncResult = { success: false, contactId: null };
@@ -338,7 +381,7 @@ This is an automated message from your TaxCheck marketing website.
         } else {
           const dealResult = await createHubSpotDeal(
             syncResult.contactId,
-            { name, company },
+            { name, company, kind, plan },
             HUBSPOT_TOKEN,
             HUBSPOT_PIPELINE_ID,
             HUBSPOT_STAGE_ID
@@ -362,7 +405,7 @@ This is an automated message from your TaxCheck marketing website.
 
     return res.status(200).json({
       success: true,
-      message: "Demo request sent successfully",
+      confirmationSent: await confirmation,
       id: data.id,
       crmSynced: crmSynced,
       dealCreated: dealCreated,
