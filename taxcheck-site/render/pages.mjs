@@ -194,15 +194,16 @@ export function renderPricing({ lang, t, x, data }) {
   const p = t.pricing;
   const bankOn = !!assertBankIban((data.bank || {}).iban);
   const sv = p.service;
-  const plan = (pl) => `
+  const plan = (pl, index) => `
 <div class="plan ${pl.pop ? 'pop' : ''} rv" data-rv>
   ${pl.pop ? `<span class="ribbon">${esc(p.popular)}</span>` : pl.tag ? `<span class="tag teal">${esc(pl.tag)}</span>` : ''}
   <div><h3>${esc(pl.name)}</h3><p class="d">${esc(pl.d)}</p></div>
   <div class="price"><span class="amt">${esc(pl.pm)}</span>${pl.per ? `<span class="per">${esc(pl.per)}</span>` : ''}</div>
   <ul class="list">${pl.f.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
   ${pl.wa
-    ? `<a class="btn btn-gold btn-lg" href="https://wa.me/${PHONE_E164}?text=${encodeURIComponent(pl.wa)}" rel="noopener" target="_blank">${icons.wa(16)} ${esc(p.ctaWa)} ${esc(pl.name)}</a>`
-    : `<a class="btn btn-gold btn-lg" href="${APP_URL}">${esc(p.cta)} ${esc(pl.name)} ${icons.arrow(16)}</a>`}${pl.foot ? `<span class="ziina">${esc(pl.foot)}</span>` : ''}
+    ? `<a class="btn btn-gold btn-lg" href="${href(lang,'contact')}?plan=${['','Basic','Professional','Firm'][index]}#contactForm">${lang === 'ar' ? 'اطلب الاشتراك' : 'Request subscription'} · ${esc(pl.name)}</a>
+       <a class="btn btn-ghost" href="https://wa.me/${PHONE_E164}?text=${encodeURIComponent(pl.wa)}" rel="noopener" target="_blank">${icons.wa(16)} ${esc(p.ctaWa)} ${esc(pl.name)}</a>`
+    : `<a class="btn btn-gold btn-lg" href="${APP_URL}">${esc(p.cta)} ${esc(pl.name)} ${icons.arrow(16)}</a>`}${!pl.wa ? `<span class="ziina">${lang === 'ar' ? 'اختر «العربية» وأدخل بريدك وكلمة المرور. راجع الشروط والخصوصية، وإذا وافقت عليهما حدّد المربّع واضغط «إنشاء حساب».' : 'Enter your email and password. Review the terms and privacy policy. If you agree, tick the box and choose “Create account”.'}</span>` : ''}${pl.foot ? `<span class="ziina">${esc(pl.foot)}</span>` : ''}
 </div>`;
   const comp = p.compRows.map((r) => `<tr><td>${esc(r.l)}</td>${r.v.map((v) => `<td class="num" style="text-align:start">${esc(v)}</td>`).join('')}</tr>`).join('');
   return pageHero({ kicker: p.kicker, title: esc(p.title), sub: p.sub }) + `

@@ -595,3 +595,30 @@ html[lang="ar"] .timeline .t { letter-spacing: 0; }
   .sky .orb { animation: none !important; }
   .rv, .plate tr.pr, .acard, .acard .row, .plan .list li { opacity: 1 !important; transform: none !important; }
 }
+
+/* Bilingual pre-filing example */
+.hero .wrap > * { min-width: 0; }
+.hero .lede { color: #c6d6e5; line-height: 1.65; }
+.hero-tools, .ex-head, .example-card dl > div { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.hero-tools { flex-wrap:wrap; justify-content:flex-start; gap:10px 24px; margin-top:22px; }
+.hero-tools a,.prev-step,.example-card summary,:is(#demoForm,#contactForm) a { color:#6de3d6; cursor:pointer; font-weight:600; }
+.hero-tools a:hover,.example-card summary:hover,:is(#demoForm,#contactForm) a { text-decoration:underline; }
+.example-card { background:linear-gradient(130deg,#14293d,#0c192c); padding:clamp(20px,3vw,38px); border:1px solid #335366; border-radius:24px; box-shadow:0 24px 60px #01081752; }
+.ex-head { color:#acd0dc; font-size:14px; }
+.ex-head b { color:#85efe0; background:#123d47; padding:5px 12px; border-radius:8px; letter-spacing:.06em; }
+.example-card h2 { margin:24px 0 8px; font-size:clamp(22px,2.2vw,32px); line-height:1.35; }
+.example-card p { color:#bbcede; font-size:16px; line-height:1.7; }
+.example-card dl { margin:12px 0 18px; }
+.example-card dl > div { border-bottom:1px solid #314555; padding:13px 0; }
+.example-card dd { font-variant-numeric:tabular-nums; font-size:20px; font-weight:700; direction:ltr; }
+.example-card dl > div:last-child { color:#ffd27a; }
+.example-card summary { padding:9px 0; }
+.form-state { color:#ffda8a; }
+.form-state:empty { display:none; }
+.prev-step { margin-top:16px; padding:8px; }
+:is(#demoForm,#contactForm) [disabled] { opacity:.65; cursor:progress; }
+:is(#demoForm,#contactForm) + .success button { margin-top:20px; }
+.hero a:focus-visible, .example-card summary:focus-visible, .prev-step:focus-visible { outline:2px solid #ffd27a; outline-offset:4px; }
+@media(max-width:600px){ .hero{padding-top:36px;} .hero .wrap{gap:26px;} .hero .cta a{width:100%;} }
+
+#contactForm {scroll-margin-top:100px}

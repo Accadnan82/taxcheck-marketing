@@ -43,48 +43,6 @@
     A.animate(heroEls, { opacity: [0, 1], translateY: [18, 0], duration: 760, delay: A.stagger(95, { start: 100 }), ease: 'outCubic' });
   }
 
-  // ---------- live dashboard (home hero) ----------
-  var dash = $('#dash');
-  if (dash) {
-    var bars = $$('#chart b');
-    if (!reduced && A) {
-      A.animate(dash, { opacity: [0, 1], translateY: [40, 0], duration: 900, delay: 300, ease: 'outCubic' });
-      bars.forEach(function (b) { b.style.transform = 'scaleY(0)'; });
-      A.animate(bars, { scaleY: [0, 1], duration: 700, delay: A.stagger(45, { start: 900 }), ease: 'outBack' });
-    }
-    $$('#dash [data-count]').forEach(function (s, i) { countUp(s, 1000 + i * 120); });
-    var checks = $$('#checks .chk'), chkcount = $('#chkcount');
-    function runChecks() {
-      checks.forEach(function (c) { c.classList.remove('done', 'flag'); $('.st', c).textContent = '—'; });
-      chkcount.textContent = '0 / ' + checks.length;
-      var done = 0;
-      checks.forEach(function (c, i) {
-        setTimeout(function () {
-          var flag = c.hasAttribute('data-flag');
-          c.classList.add(flag ? 'flag' : 'done');
-          $('.st', c).textContent = flag ? '!' : '✓';
-          done++; chkcount.textContent = done + ' / ' + checks.length;
-        }, 1500 + i * 520);
-      });
-    }
-    if (reduced) { checks.forEach(function (c) { c.classList.add(c.hasAttribute('data-flag') ? 'flag' : 'done'); }); chkcount.textContent = checks.length + ' / ' + checks.length; }
-    else { runChecks(); setInterval(runChecks, 9000); }
-    // scroll-linked straightening
-    var stage = $('.stage');
-    function tilt() {
-      if (reduced || window.innerWidth <= 1100) return;
-      var t = Math.min(1, Math.max(0, window.scrollY / 380));
-      var e = 1 - Math.pow(1 - t, 3), s = rtl ? -1 : 1;
-      dash.style.transform = 'rotateY(' + (s * (-14 + 14 * e)) + 'deg) rotateX(' + (8 - 8 * e) + 'deg) rotateZ(' + (s * (1.5 - 1.5 * e)) + 'deg) scale(' + (0.98 + 0.02 * e) + ')';
-    }
-    window.addEventListener('scroll', function () { window.requestAnimationFrame(tilt); }, { passive: true });
-    window.addEventListener('resize', tilt); tilt();
-    if (!reduced) {
-      var lits = $$('#dash [data-lit]'), li = 0;
-      setInterval(function () { lits.forEach(function (x) { x.classList.remove('lit'); }); lits[li % lits.length].classList.add('lit'); li++; }, 2600);
-    }
-  }
-
   // ---------- ambient orbs ----------
   if (!reduced && A) {
     A.animate('.sky .o1', { translateX: [0, 60], translateY: [0, 40], duration: 14000, alternate: true, loop: true, ease: 'inOutSine' });
@@ -177,7 +135,11 @@
   var wiz = $('#wiz');
   if (wiz) {
     var steps = $$('.step', wiz), total = steps.length, max = +wiz.getAttribute('data-max') || 1;
-    var cur = 0, answers = [];
+    var cur = 0, answers = [], pending = false;
+    var back = $('.prev-step', wiz);
+    on(back, 'click', function () {
+      if (!pending && cur > 0) showStep(--cur);
+    });
     var curEl = $('.cur', wiz), pctEl = $('.pct', wiz), barEl = $('.bar b', wiz);
     function setProg(i) {
       curEl.textContent = Math.min(i + 1, total);
@@ -187,7 +149,11 @@
     function showStep(i) {
       steps.forEach(function (s, j) { s.hidden = j !== i; });
       if (!reduced && A) A.animate(steps[i], { opacity: [0, 1], translateX: [rtl ? -24 : 24, 0], duration: 420, ease: 'outCubic' });
+      back.hidden = i === 0;
       setProg(i);
+      var q = $('.q', steps[i]);
+      q.tabIndex = -1;
+      q.focus({ preventScroll: true });
     }
     function finish() {
       var score = Math.round((answers.reduce(function (s, a) { return s + a.p; }, 0) / max) * 100);
@@ -207,19 +173,25 @@
         var o = { v: 0 }; A.animate(o, { v: score, duration: 1200, delay: 200, ease: 'outCubic', onUpdate: function () { sc.textContent = Math.round(o.v); } });
         A.animate($('.result', wiz), { opacity: [0, 1], translateY: [16, 0], duration: 500, ease: 'outCubic' });
       }
-      // mailto report
+      back.hidden = true;
       var rep = $('.report', wiz);
       var lvl = $('.lv[data-level="' + level + '"] .level', wiz).textContent;
-      var body = lvl + ' — ' + score + '%\n\n' + flagged.map(function (a) { return '• ' + a.q + ' — ' + a.l; }).join('\n') + '\n\n' + window.location.href;
-      rep.href = 'mailto:info@taxcheck.ae?subject=' + encodeURIComponent(rep.getAttribute('data-subject') || document.title) + '&body=' + encodeURIComponent(body);
+      var body = [rep.getAttribute('data-subject'), lvl + ' — ' + score + '%',
+        $('.lv[data-level="' + level + '"] .next', wiz).textContent,
+        rtl ? 'نتيجة أولية للتوضيح فقط وليست استشارة ضريبية.' : 'Illustrative only. Not tax advice.',
+        answers.map(function (a) { return a.q + ' — ' + a.l; }).join('\n')
+      ].join('\n\n');
+      rep.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent('\uFEFF' + body);
     }
     steps.forEach(function (s, i) {
       $$('.opt', s).forEach(function (opt) {
         on(opt, 'click', function () {
+          if (pending) return;
+          pending = true;
           $$('.opt', s).forEach(function (o) { o.classList.remove('on'); });
           opt.classList.add('on');
           answers[i] = { p: +opt.getAttribute('data-p'), q: $('.q', s).textContent, l: $('span', opt).textContent };
-          setTimeout(function () { if (i + 1 < total) { cur = i + 1; showStep(cur); } else finish(); }, 320);
+          setTimeout(function () { pending = false; if (i + 1 < total) { cur = i + 1; showStep(cur); } else finish(); }, 320);
         });
       });
     });
@@ -307,25 +279,35 @@
   }
 
   // ---------- forms ----------
-  $$('[data-chips]').forEach(function (g) {
-    var hidden = $('input[type=hidden]', g);
-    $$('.chip', g).forEach(function (c) { on(c, 'click', function () { $$('.chip', g).forEach(function (x) { x.classList.remove('on'); }); c.classList.add('on'); hidden.value = c.getAttribute('data-v'); }); });
-  });
-  $$('[data-slots]').forEach(function (g) {
-    var hidden = $('input[type=hidden]', g);
-    $$('.slot', g).forEach(function (s) { on(s, 'click', function () { $$('.slot', g).forEach(function (x) { x.classList.remove('on'); }); s.classList.add('on'); hidden.value = s.getAttribute('data-v'); var f = g.closest('.field'); if (f) f.classList.remove('bad'); }); });
-  });
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   $$('form[data-kind]').forEach(function (form) {
     var kind = form.getAttribute('data-kind');
     var box = form.nextElementSibling;
-    var required = { demo: ['name', 'email', 'phone', 'company', 'slot'], career: ['role', 'name', 'email'], contact: ['name', 'email', 'message'] }[kind] || [];
+    var direct = kind === 'demo' || kind === 'contact';
+    var plan = form.querySelector('[name="plan"]');
+    function updatePlan() {
+      if (!plan) return;
+      var label = form.querySelector('label[for="f-message"]');
+      if (!label.dataset.orig) label.dataset.orig = label.textContent;
+      label.textContent = label.dataset.orig + (plan.value ? (rtl ? ' (اختياري)' : ' (optional)') : '');
+    }
+    if (plan) {
+      var selected = new URLSearchParams(location.search).get('plan');
+      if (['Basic','Professional','Firm'].includes(selected)) plan.value = selected;
+      on(plan, 'change', updatePlan);
+      updatePlan();
+    }
+    var required = { demo: ['name', 'email'], career: ['role', 'name', 'email'], contact: ['name', 'email', 'message'] }[kind] || [];
     function val(name) { var el = form.querySelector('[name="' + name + '"]'); return el ? el.value.trim() : ''; }
     function labelOf(name) { var f = form.querySelector('[data-field="' + name + '"] label, [name="' + name + '"]'); var fld = form.querySelector('[name="' + name + '"]'); var wrap = fld && fld.closest('.field'); var l = wrap && wrap.querySelector('label'); return l ? l.textContent.trim() : name; }
-    on(form, 'submit', function (e) {
+    on(form, 'submit', async function (e) {
       e.preventDefault();
+      if (form.getAttribute('aria-busy') === 'true') return;
+      var state = $('.form-state', form);
+      if (state) state.textContent = '';
       var ok = true;
       required.forEach(function (n) {
+        if (n === 'message' && val('plan')) return;
         var v = val(n), bad = !v || (n === 'email' && !emailRe.test(v));
         var wrap = form.querySelector('[data-field="' + n + '"]') || (form.querySelector('[name="' + n + '"]') || {}).closest && form.querySelector('[name="' + n + '"]').closest('.field');
         if (wrap) wrap.classList.toggle('bad', bad);
@@ -341,22 +323,48 @@
       if (mail) mail.href = 'mailto:info@taxcheck.ae?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
       var echo = $('.echo', box); if (echo) echo.textContent = val('email');
       var endpoint = form.getAttribute('data-endpoint') || window.TC_FORM_ENDPOINT;
-      if (endpoint) {
-        // Demo requests also go to the site backend (Resend e-mail + HubSpot); the hand-off buttons stay as a fallback.
-        var extra = lines.filter(function (l) { return !/^(Full name|Work email|Phone \/ WhatsApp|Company|الاسم الكامل|البريد|الهاتف|الشركة)/i.test(l); });
-        var payload = { name: val('name'), email: val('email'), phone: val('phone'), company: val('company'), message: (subject + ' · ' + document.documentElement.lang.toUpperCase() + '\n' + extra.join('\n')).trim() };
-        var btn = form.querySelector('button[type=submit]'); if (btn) btn.disabled = true;
-        fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-          .then(function (r) { box.setAttribute('data-backend', r.ok ? 'ok' : 'fail'); })
-          .catch(function () { box.setAttribute('data-backend', 'fail'); })
-          .then(function () { if (btn) btn.disabled = false; });
+      if (direct) {
+        var btn = form.querySelector('button[type=submit]');
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, 20000);
+        btn.disabled = true;
+        form.setAttribute('aria-busy', 'true');
+        state.textContent = rtl ? 'جارٍ إرسال الطلب…' : 'Sending request…';
+        try {
+          var payload = {
+            name: val('name'), email: val('email'), lang: rtl ? 'ar' : 'en',
+            kind: val('plan') ? 'subscription' : kind, plan: val('plan'), website: val('website'),
+            message: kind === 'contact' ? val('message') : [subject, document.documentElement.lang, val('scope')].filter(Boolean).join(' · ')
+          };
+          var response = await fetch(endpoint, { method: 'POST', signal: controller.signal,
+            headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          var result = await response.json();
+          if (!response.ok || result.success !== true) throw new Error('Unconfirmed');
+          var receipt = $('.receipt', box);
+          if (receipt) receipt.textContent = result.confirmationSent
+            ? (rtl ? 'أرسلنا رسالة تأكيد إلى بريدك.' : 'We sent a confirmation email.')
+            : (rtl ? 'طلبك وصل. تعذّر تأكيد إرسال الإيميل، ولا داعي لإعادة الطلب.' : 'We received your request. Email confirmation is unavailable. No need to resubmit.');
+          state.textContent = '';
+          try { if (Array.isArray(window.dataLayer)) window.dataLayer.push({
+            event: 'taxcheck_request_received', request_type: payload.kind, language: payload.lang, plan: payload.plan
+          }); } catch (ignored) { /* Analytics must not change submission status. */ }
+        } catch (error) {
+          state.textContent = rtl ? 'تعذّر تأكيد الاستلام. تحقّق من اتصالك أو تواصل معنا عبر واتساب أو البريد.' :
+            'Receipt could not be confirmed. Check your connection or contact us by WhatsApp or email.';
+          return;
+        } finally {
+          clearTimeout(timer);
+          btn.disabled = false;
+          form.removeAttribute('aria-busy');
+        }
       }
       form.classList.add('sent');
+      if (direct) box.focus({ preventScroll: true });
       if (!reduced && A) A.animate(box, { opacity: [0, 1], translateY: [14, 0], duration: 500, ease: 'outCubic' });
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     $$('input, select, textarea', form).forEach(function (el) { on(el, 'input', function () { var w = el.closest('.field'); if (w) w.classList.remove('bad'); }); });
-    on($('.again', box), 'click', function () { form.reset(); form.classList.remove('sent'); $$('.slot.on', form).forEach(function (s) { s.classList.remove('on'); }); form.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    on($('.again', box), 'click', function () { form.reset(); updatePlan(); form.classList.remove('sent');  form.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   });
 
   // ---------- careers: pick a role ----------

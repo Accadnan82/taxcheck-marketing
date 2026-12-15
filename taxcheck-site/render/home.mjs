@@ -2,59 +2,22 @@ import { esc, attr, icons, badge, fmtNum } from '../lib/html.mjs';
 import { href, APP_URL, sectionHead, ctaBand, sampleNote } from '../lib/layout.mjs';
 import { fmtDate, money } from '../lib/fmt.mjs';
 
-const LOGOS = [
-  ['lbmc', 'LBMC Tax Consultant'], ['mtc', 'MTC'], ['nvs', 'NVS'], ['empa', 'EMPA'], ['raseed', 'Raseed'],
-];
-
-function heroDash(lang, t, x, data) {
-  const h = t.home.panel;
-  const tps = data.taxpayers.slice(0, 3);
-  const chkRows = t.ct.rows.slice(0, 6);
-  const check = (r) => `<div class="chk"${r.s !== 'ok' ? ' data-flag="1"' : ''}><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#07111C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="${r.s !== 'ok' ? 'M12 5v9M12 18h.01' : 'M20 6L9 17l-5-5'}"/></svg></span>${esc(r.h)}<span class="st">—</span></div>`;
-  const bars = [34, 48, 41, 62, 55, 70, 64, 78, 72, 88, 82, 96].map((v, i) => `<b${i >= 9 ? ' class="g"' : ''} style="height:${v}%"></b>`).join('');
-  const months = x.monthLabels.map((m) => `<span>${m}</span>`).join('');
-  const dl = tps.map((tp) => {
-    const kind = { review: 'warn', ready: 'ok', data: 'muted', overdue: 'bad', filed: 'ok' }[tp.status];
-    return `<div><span class="who">${esc(t.tpNames[tp.id])}<small>${esc(t.taxType[tp.type])} · ${esc(t.period[tp.period])} · ${esc(fmtDate(lang, tp.due))}</small></span><span class="tag ${kind}">${esc(t.status[tp.status])}</span></div>`;
-  }).join('');
+function reviewExample(lang) {
+  const label = (en, ar) => lang === 'ar' ? ar : en;
   return `
-<div class="stage">
-  <div class="dash" id="dash" aria-label="${attr(h.title)}">
-    <div class="bar"><i></i><i></i><i></i><span class="url">app.taxcheck.ae · ${esc(h.taxpayerV)}</span><span class="live"><i></i>${esc(x.liveTag)}</span></div>
-    <div class="body">
-      <aside class="side">
-        <a class="on" href="${APP_URL}">${icons.grid()}${esc(t.labels.dashboard)}</a>
-        <a href="${APP_URL}">${icons.users()}${esc(t.home.preview.dashCols[0])}</a>
-        <a href="${APP_URL}">${icons.doc()}${esc(t.taxType.ct)}</a>
-        <a href="${APP_URL}">${icons.cal()}${esc(t.taxType.vat)}</a>
-        <a href="${APP_URL}">${icons.chart()}${esc(t.home.preview.tabs[1].l)}</a>
-      </aside>
-      <div class="main">
-        <div class="ttl"><h3>${esc(h.title)}</h3><span>${esc(h.periodV)}</span></div>
-        <div class="kpis">
-          <div class="kpi" data-lit="1"><label>${esc(h.completion)}</label><div class="v num"><span data-count="82" data-suffix="%">0%</span></div><div class="d">${esc(h.typeV)}</div></div>
-          <div class="kpi" data-lit="1"><label>${esc(h.findings)}</label><div class="v num"><span data-count="7"> 0</span> ${esc(x.open)}</div><div class="d w">${esc(h.hi)} · ${esc(h.md)}</div></div>
-          <div class="kpi" data-lit="1"><label>${esc(t.acc.cols[7])}</label><div class="v" style="color:var(--danger)">${esc(t.risk.high)}</div><div class="d w">${esc(h.lo)}</div></div>
-        </div>
-        <div class="row2">
-          <div class="dcard" data-lit="3">
-            <h4>${esc(t.ct.calcRows[3].l)} <span>${esc(t.period.fy25)}</span></h4>
-            <div class="chart" id="chart">${bars}</div>
-            <div class="months">${months}</div>
-          </div>
-          <div class="dcard" data-lit="2">
-            <h4>${esc(t.labels.review)} <span id="chkcount">0 / ${chkRows.length}</span></h4>
-            <div class="checks" id="checks">${chkRows.map(check).join('')}</div>
-          </div>
-        </div>
-        <div class="dcard" data-lit="3">
-          <h4>${esc(t.dash.deadlinesTitle)} <span>${esc(t.sample)}</span></h4>
-          <div class="dl">${dl}</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>`;
+  <article class="example-card" data-hero>
+    <div class="ex-head"><b dir="ltr">VAT 201</b><span>${label('Sample review', 'مثال توضيحي')}</span></div>
+    <h2>${label('One invoice is missing from the draft', 'فاتورة غير مدرجة في المسوّدة')}</h2>
+    <p>${label('Output VAT · AED', 'ضريبة المخرجات بالدرهم')}</p>
+    <dl>
+      <div><dt>${label('Sales register', 'سجل المبيعات')}</dt><dd>12,500</dd></div>
+      <div><dt>${label('Draft return', 'مسوّدة الإقرار')}</dt><dd>12,000</dd></div>
+      <div><dt>${label('Difference to review', 'فرق يحتاج إلى مراجعة')}</dt><dd>500</dd></div>
+    </dl>
+    <details><summary>${label('Trace the AED 500 difference', 'من أين جاء فرق الـ 500 درهم؟')}</summary>
+      <p>${label('Invoice INV-042 includes AED 500 in VAT. It appears in the sales register but not in the draft. Check the invoice date and reporting period before editing.', 'تتضمّن الفاتورة INV-042 ضريبة قدرها 500 درهم. ظهرت في سجل المبيعات ولم تظهر في المسوّدة. تحقّق من تاريخ الفاتورة والفترة الضريبية قبل التعديل.')}</p>
+    </details>
+  </article>`;
 }
 
 function riskWizard(lang, t, x) {
@@ -65,7 +28,7 @@ function riskWizard(lang, t, x) {
       <div class="opts">${q.opts.map((o) => `<button type="button" class="opt" data-p="${o.p}"><i></i><span>${esc(o.l)}</span></button>`).join('')}</div>
     </div>`).join('');
   const levels = ['low', 'med', 'high'].map((k) => `<div class="lv" data-level="${k}" hidden><div class="level ${k}">${esc(r.levels[k].l)}</div><p class="desc">${esc(r.levels[k].d)}</p><h4>${esc(r.next)}</h4><p class="next">${esc(r.nextAction[k])}</p></div>`).join('');
-  const reportBody = encodeURIComponent(x.reportSubject);
+
   return `
 <section class="riskcheck" id="riskcheck">
   <div class="wrap">
@@ -78,6 +41,7 @@ function riskWizard(lang, t, x) {
         <div class="prog"><span><span class="qn">${esc(r.qOf[0])} <b class="cur">1</b> ${esc(r.qOf[1])} ${r.questions.length}</span></span><span class="pct num">0%</span></div>
         <div class="bar"><b></b></div>
         ${steps}
+        <button class="prev-step" type="button" hidden>${lang === 'ar' ? 'السؤال السابق' : 'Previous question'}</button>
         <div class="result">
           <div class="prog"><span>${esc(r.resultTitle)}</span><span>${esc(t.preliminary)}</span></div>
           <div class="gauge"><svg viewBox="0 0 200 110"><path d="M10 100 A90 90 0 0 1 190 100" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14" stroke-linecap="round"/><path class="arc" d="M10 100 A90 90 0 0 1 190 100" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#3DDC97"/><stop offset=".5" stop-color="#FFB35C"/><stop offset="1" stop-color="#FF6B6B"/></linearGradient></defs></svg><div class="val num"><span class="score">0</span>%</div></div>
@@ -85,7 +49,7 @@ function riskWizard(lang, t, x) {
           <h4>${esc(r.areas)}</h4>
           <ul class="list areas"></ul>
           <div class="acts2">
-            <a class="btn btn-gold report" data-subject="${attr(x.reportSubject)}" href="mailto:info@taxcheck.ae?subject=${reportBody}">${esc(r.ctaReport)}</a>
+            <a class="btn btn-gold report" data-subject="${attr(x.reportSubject)}" download="TaxCheck-summary.txt">${esc(r.ctaReport)}</a>
             <a class="btn btn-ghost" href="${href(lang, 'demo')}">${esc(r.ctaDemo)}</a>
             <button type="button" class="restart">${esc(r.restart)}</button>
           </div>
@@ -135,23 +99,14 @@ export function renderHome({ lang, t, x, data }) {
       <p class="lede rv" data-hero>${esc(h.heroSub)}</p>
       <div class="cta rv" data-hero>
         <a class="btn btn-gold btn-lg" href="${APP_URL}">${esc(h.ctaStart)}</a>
-        <a class="btn btn-ghost btn-lg" href="#riskcheck">${esc(t.ctaCheck)}</a>
+        <a class="btn btn-ghost btn-lg" href="${href(lang, 'demo')}">${esc(t.labels.demo)}</a>
       </div>
       <p class="ctanote rv" data-hero>${esc(h.ctaNote)}</p>
-      <div class="proof rv" data-hero>
-        <div class="avs"><span>LB</span><span>MT</span><span>NV</span><span>EM</span></div>
-        <span>${esc(x.proof)}</span>
-      </div>
+      <div class="hero-tools"><a href="#riskcheck">${esc(t.ctaCheck)}</a>
+        <a href="${href(lang,'accountants')}">${lang === 'ar' ? 'حلول مكاتب المحاسبة' : 'For accounting firms'}</a></div>
     </div>
-    ${heroDash(lang, t, x, data)}
+    ${reviewExample(lang)}
   </div>
-</section>
-<section class="logos">
-  <p>${esc(x.trustedBy)}</p>
-  <div class="marq"><div class="track">
-    ${LOGOS.map(([k, n]) => `<img src="/logos/logo-${k}.png" alt="${attr(n)}" loading="lazy" height="34">`).join('')}
-    ${LOGOS.map(([k]) => `<img src="/logos/logo-${k}.png" alt="" loading="lazy" height="34" aria-hidden="true">`).join('')}
-  </div></div>
 </section>`;
 
   const outcomes = `
