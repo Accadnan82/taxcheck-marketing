@@ -622,3 +622,5 @@ html[lang="ar"] .timeline .t { letter-spacing: 0; }
 @media(max-width:600px){ .hero{padding-top:36px;} .hero .wrap{gap:26px;} .hero .cta a{width:100%;} }
 
 #contactForm {scroll-margin-top:100px}
+
+.plans .plan:target { outline: 3px solid var(--teal); outline-offset: 3px; }
