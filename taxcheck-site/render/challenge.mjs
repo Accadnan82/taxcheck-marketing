@@ -55,10 +55,8 @@ const table = (rows) => `<table class="ch-t"><tbody>${rows.map((r) =>
 export function renderChallenge({ lang, t }) {
   const c = t.challenge;
 
-  const ctas = `<a class="btn btn-gold btn-lg" href="${c.pdf}" download>${icons.download(18)} ${esc(c.pdfLabel)}</a>`
-             + `<a class="btn btn-ghost btn-lg" href="${c.mailto}">${icons.mail(18)} ${esc(c.sendLabel)}</a>`;
-
-  const status = `<div class="ch-status" role="status"><i></i>${esc(c.status)}</div>`;
+  const ctas = `<a class="btn btn-gold btn-lg" href="${c.pdf}" download>${icons.download(18)} ${esc(c.pdfLabel)}</a>`;
+  const status = `<div class="ch-status" role="status">${esc(c.status)}</div>`;
 
   const facts = `
 <div class="card">
@@ -81,21 +79,11 @@ export function renderChallenge({ lang, t }) {
   </div>
 </div>`;
 
-  const rules = `
-<div class="card gold" id="take-part">
-  <div class="ch-k">${esc(c.rulesK)}</div><h2>${esc(c.rulesH)}</h2>
-  <ol class="ch-list steps">${c.rules.map((r) => `<li>${r}</li>`).join('')}</ol>
-  <div class="ch-note">${c.score}</div>
-  <div class="ch-note hire">${c.hire}</div>
-  <div class="ch-acts">${ctas}</div>
-</div>`;
-
   const body = `
 <section class="ch-main">
   <div class="wrap ch-grid">
     ${facts}
     ${accounts}
-    ${rules}
     <p class="ch-disc">${esc(c.disclaimer)}</p>
   </div>
 </section>`;

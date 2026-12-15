@@ -4,7 +4,7 @@ import { href, APP_URL, EMAIL, PHONE, PHONE_E164, pageHero, sectionHead, ctaBand
 const field = (name, f, type = 'text', err = '', full = false) => `
 <div class="field${full ? ' full' : ''}" data-field="${name}">
   <label for="f-${name}">${esc(f.l)}</label>
-  <input id="f-${name}" name="${name}" type="${type}" placeholder="${attr(f.ph || '')}" autocomplete="${{ name: 'name', email: 'email', phone: 'tel', company: 'organization', link: 'url' }[name] || 'off'}">
+  <input ${name === 'name' ? 'maxlength="120"' : name === 'email' ? 'maxlength="254"' : ''} id="f-${name}" name="${name}" type="${type}" placeholder="${attr(f.ph || '')}" autocomplete="${{ name: 'name', email: 'email', phone: 'tel', company: 'organization', link: 'url' }[name] || 'off'}">
   ${err ? `<span class="err">${esc(err)}</span>` : ''}
 </div>`;
 
@@ -24,8 +24,6 @@ const successBox = (title, p, another, x, extraP = '') => `
 // ---------------- Demo ----------------
 export function renderDemo({ lang, t, x }) {
   const d = t.demo;
-  const chips = (name, opts) => `<div class="chips" data-chips="${name}">${opts.map((o, i) => `<button type="button" class="chip${i === 0 ? ' on' : ''}" data-v="${attr(o)}">${esc(o)}</button>`).join('')}<input type="hidden" name="${name}" value="${attr(opts[0])}"></div>`;
-  const slots = d.days.map((day) => `<div class="day"><h5>${esc(day.d)}<small>${esc(day.dd)}</small></h5><div class="times">${d.times.map((tm) => `<button type="button" class="slot" data-v="${attr(day.d + ' ' + day.dd + ' · ' + tm)}">${esc(tm)}</button>`).join('')}</div></div>`).join('');
   return pageHero({ kicker: d.kicker, title: esc(d.title), sub: d.sub }) + `
 <section style="padding-top:20px">
   <div class="wrap split">
@@ -37,18 +35,29 @@ export function renderDemo({ lang, t, x }) {
       </div>
     </div>
     <div class="fpanel rv" data-rv>
-      <form class="form" id="demoForm" data-kind="demo" data-endpoint="/api/demo" data-subject="${attr(x.demoSubject)}" novalidate>
+      <form class="form" id="demoForm" data-kind="demo" method="post" action="/api/demo" data-endpoint="/api/demo" data-subject="${attr(x.demoSubject)}" novalidate>
         ${field('name', d.fields.name, 'text', d.errs.name)}
         ${field('email', d.fields.email, 'email', d.errs.email)}
-        ${field('phone', d.fields.phone, 'tel', d.errs.phone)}
-        ${field('company', d.fields.company, 'text', d.errs.company)}
-        <div class="field full"><label>${esc(d.userType.l)}</label>${chips('userType', d.userType.opts)}</div>
-        <div class="field"><label>${esc(d.tps.l)}</label>${chips('taxpayers', d.tps.opts)}</div>
-        <div class="field"><label>${esc(d.scope.l)}</label>${chips('scope', d.scope.opts)}</div>
-        <div class="field full" data-field="slot"><label>${esc(d.slotL)}</label><div class="slots" data-slots>${slots}<input type="hidden" name="slot" value=""></div><span class="err">${esc(d.errs.slot)}</span></div>
+        <div class="field full">
+          <label for="f-scope">${esc(d.scope.l)}</label>
+          <select id="f-scope" name="scope">
+            <option value="">${lang === 'ar' ? 'اختر الموضوع (اختياري)' : 'Choose a topic (optional)'}</option>
+            ${d.scope.opts.slice(0, 3).map(o => `<option>${esc(o)}</option>`).join('')}
+          </select>
+        </div>
+        <p class="full note">${lang === 'ar' ? 'نستخدم بريدك لتنسيق العرض.' : 'We use your email to arrange the demo.'} <a href="${href(lang,'privacy')}">${lang === 'ar' ? 'الخصوصية' : 'Privacy'}</a></p>
+        <input type="hidden" name="lang" value="${lang}">
+        <input hidden name="website" autocomplete="off" tabindex="-1">
+        <p class="full form-state" role="status" aria-live="polite"></p>
         <div class="full"><button type="submit" class="btn btn-gold btn-lg" style="width:100%">${esc(d.submit)} ${icons.arrow(18)}</button></div>
       </form>
-      ${successBox(d.success.title, d.success.p, d.success.another, x, d.success.p2)}
+      <div class="success" role="status" tabindex="-1">
+        <h3>${esc(d.success.title)}</h3>
+        <p>${esc(d.success.p)} <bdi class="echo"></bdi></p>
+        <p>${esc(d.success.p2)}</p>
+        <p class="receipt"></p>
+        <button type="button" class="btn btn-ghost again">${esc(d.success.another)}</button>
+      </div>
     </div>
   </div>
 </section>`;
@@ -98,13 +107,30 @@ export function renderContact({ lang, t, x }) {
       <a class="btn btn-teal btn-lg rv" data-rv href="https://wa.me/${PHONE_E164}" target="_blank" rel="noopener" style="margin-top:8px">${icons.wa(18)} ${esc(x.whatsapp)}</a>
     </div>
     <div class="fpanel rv" data-rv>
-      <form class="form" id="contactForm" data-kind="contact" data-subject="${attr(x.contactSubject)}" novalidate>
+      <form class="form" id="contactForm" data-kind="contact" method="post" action="/api/demo" data-endpoint="/api/demo" data-subject="${attr(x.contactSubject)}" novalidate>
+        <div class="field full">
+          <input type="hidden" name="kind" value="contact">
+          <label for="f-plan">${lang === 'ar' ? 'نوع الطلب' : 'How can we help?'}</label>
+          <select id="f-plan" name="plan">
+            <option value="">${lang === 'ar' ? 'استفسار عام' : 'General enquiry'}</option>
+            ${t.pricing.plans.filter(pl=>pl.wa).map((pl,i)=>`<option value="${['Basic','Professional','Firm'][i]}">${lang === 'ar' ? 'طلب اشتراك' : 'Subscription request'} · ${esc(pl.name)} · ${esc(pl.pm)} ${lang === 'ar' ? 'سنوياً' : 'per year'}</option>`).join('')}
+          </select>
+        </div>
         ${field('name', { l: c.form.name, ph: '' }, 'text', c.form.err)}
         ${field('email', { l: c.form.email, ph: '' }, 'email', c.form.err)}
-        <div class="field full" data-field="message"><label for="f-message">${esc(c.form.msg)}</label><textarea id="f-message" name="message"></textarea><span class="err">${esc(c.form.err)}</span></div>
+        <div class="field full" data-field="message"><label for="f-message">${esc(c.form.msg)}</label><textarea maxlength="3000" id="f-message" name="message"></textarea><span class="err">${esc(c.form.err)}</span></div>
+        <input type="hidden" name="lang" value="${lang}">
+        <input hidden name="website" autocomplete="off" tabindex="-1">
+        <p class="full note">${lang === 'ar' ? 'سنرسل تأكيداً بالبريد. لا تضع معلومات ضريبية أو بنكية في الرسالة. طلب الاشتراك لا يخصم أي مبلغ.' : 'We’ll email a confirmation. Please omit tax and bank details. Subscription requests incur no charge.'} <a href="${href(lang,'privacy')}">${lang === 'ar' ? 'الخصوصية' : 'Privacy'}</a></p>
+        <p class="full form-state" role="status" aria-live="polite"></p>
         <div class="full"><button type="submit" class="btn btn-gold btn-lg" style="width:100%">${esc(c.form.send)} ${icons.arrow(18)}</button></div>
       </form>
-      ${successBox(c.form.sent, '', t.demo.success.another, x)}
+      <div class="success" role="status" tabindex="-1">
+        <h3>${esc(c.form.sent)}</h3>
+        <p>${lang === 'ar' ? 'سنرد على' : 'We’ll reply to'} <bdi class="echo"></bdi></p>
+        <p class="receipt"></p>
+        <button type="button" class="btn btn-ghost again">${esc(t.demo.success.another)}</button>
+      </div>
     </div>
   </div>
 </section>` + ctaBand(lang, t, t.home.close.title, t.home.close.sub, t.ctaDemo, APP_URL, t.labels.demo, href(lang, 'demo'));
