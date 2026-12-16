@@ -94,6 +94,10 @@ export function renderCareers({ lang, t, x }) {
 // ---------------- Contact ----------------
 export function renderContact({ lang, t, x }) {
   const c = t.contact;
+  const ar = lang === 'ar';
+  const paid = t.pricing.plans.filter(pl => pl.wa);
+  const codes = { basic:'Basic', pro:'Professional', firm:'Firm' };
+  const perYear = ar ? 'سنوياً' : 'per year';
   const cellIcons = [icons.mail(18), icons.wa(18), icons.pin(18)];
   const cellHref = [`mailto:${EMAIL}`, `https://wa.me/${PHONE_E164}`, ''];
   const cells = c.cells.map((cell, i) => {
@@ -113,20 +117,36 @@ export function renderContact({ lang, t, x }) {
           <label for="f-plan">${lang === 'ar' ? 'نوع الطلب' : 'How can we help?'}</label>
           <select id="f-plan" name="plan">
             <option value="">${lang === 'ar' ? 'استفسار عام' : 'General enquiry'}</option>
-            ${t.pricing.plans.filter(pl=>pl.wa).map((pl,i)=>`<option value="${['Basic','Professional','Firm'][i]}">${lang === 'ar' ? 'طلب اشتراك' : 'Subscription request'} · ${esc(pl.name)} · ${esc(pl.pm)} ${lang === 'ar' ? 'سنوياً' : 'per year'}</option>`).join('')}
+            ${paid.map(pl=>`<option value="${codes[pl.id]}">${ar ? 'طلب اشتراك' : 'Subscription request'} · ${esc(pl.name)}</option>`).join('')}
           </select>
+        </div>
+        <div class="full plan-review" hidden aria-live="polite">
+          ${paid.map(pl=>`<div hidden data-summary="${codes[pl.id]}">
+            <div class="plan-line"><strong>${esc(pl.name)}</strong><b>${esc(pl.pm)} ${perYear}</b></div>
+            <p>${esc(pl.f[0])} · ${esc(pl.f[1])}</p>
+          </div>`).join('')}
+          <p>${ar ? 'لا يُخصم شيء الآن. نؤكّد بيانات الشركة ونرسل الفاتورة، ثم نفعّل الباقة بعد الدفع. لا يوجد تجديد تلقائي.' : 'No charge today. We confirm your company details, send an invoice and activate your plan after payment. No automatic renewal.'}</p>
+          <div class="plan-line">
+            <a href="${href(lang,'pricing')}#plan-1">${ar ? 'قارن الباقات' : 'Compare plans'}</a>
+            <a href="${href(lang,'refund')}" target="_blank" rel="noopener">${ar ? 'الإلغاء والاسترداد' : 'Cancellation and refunds'}</a>
+          </div>
+        </div>
+        <div class="field full" hidden data-company>
+          <label for="f-company">${ar ? 'اسم الشركة (اختياري)' : 'Company name (optional)'}</label>
+          <input id="f-company" name="company" autocomplete="organization" maxlength="180">
         </div>
         ${field('name', { l: c.form.name, ph: '' }, 'text', c.form.err)}
         ${field('email', { l: c.form.email, ph: '' }, 'email', c.form.err)}
         <div class="field full" data-field="message"><label for="f-message">${esc(c.form.msg)}</label><textarea maxlength="3000" id="f-message" name="message"></textarea><span class="err">${esc(c.form.err)}</span></div>
         <input type="hidden" name="lang" value="${lang}">
         <input hidden name="website" autocomplete="off" tabindex="-1">
-        <p class="full note">${lang === 'ar' ? 'سنرسل تأكيداً بالبريد. لا تضع معلومات ضريبية أو بنكية في الرسالة. طلب الاشتراك لا يخصم أي مبلغ.' : 'We’ll email a confirmation. Please omit tax and bank details. Subscription requests incur no charge.'} <a href="${href(lang,'privacy')}">${lang === 'ar' ? 'الخصوصية' : 'Privacy'}</a></p>
+        <p class="full note">${lang === 'ar' ? 'سنرسل تأكيداً بالبريد. لا تضع معلومات ضريبية أو بنكية في الرسالة.' : 'We’ll email a confirmation. Please omit tax and bank details.'} <a href="${href(lang,'privacy')}">${lang === 'ar' ? 'الخصوصية' : 'Privacy'}</a></p>
         <p class="full form-state" role="status" aria-live="polite"></p>
-        <div class="full"><button type="submit" class="btn btn-gold btn-lg" style="width:100%">${esc(c.form.send)} ${icons.arrow(18)}</button></div>
+        <div class="full"><button type="submit" class="btn btn-gold btn-lg" style="width:100%"><span data-send data-default="${attr(c.form.send)}">${esc(c.form.send)}</span> ${icons.arrow(18)}</button></div>
       </form>
       <div class="success" role="status" tabindex="-1">
         <h3>${esc(c.form.sent)}</h3>
+        <p class="plan-confirmed" hidden>${ar ? 'طلب اشتراك' : 'Subscription request'} · <strong></strong><br>${ar ? 'سنؤكّد التفاصيل قبل إصدار الفاتورة. لم يتم الدفع أو التفعيل بعد.' : 'We’ll confirm the details before invoicing. No payment or activation has taken place.'}</p>
         <p>${lang === 'ar' ? 'سنرد على' : 'We’ll reply to'} <bdi class="echo"></bdi></p>
         <p class="receipt"></p>
         <button type="button" class="btn btn-ghost again">${esc(t.demo.success.another)}</button>
