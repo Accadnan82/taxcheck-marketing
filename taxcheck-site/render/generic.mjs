@@ -21,7 +21,7 @@ export function renderGeneric({ lang, t, x, route }) {
 
   const legal = ['privacy', 'terms', 'disclaimer', 'refund'].includes(route);
   const cta = legal ? '' : ctaBand(lang, t, t.home.close.title, t.home.close.sub, t.ctaDemo, APP_URL, t.labels.demo, href(lang, 'demo'));
-  const ctas = legal ? '' : `<a class="btn btn-gold btn-lg" href="${APP_URL}">${esc(t.ctaDemo)} ${icons.arrow(18)}</a><a class="btn btn-ghost btn-lg" href="${href(lang, 'demo')}">${esc(t.labels.demo)}</a>`;
+  const ctas = route === 'services' ? `<a class="btn btn-gold btn-lg" href="${href(lang, 'contact')}">${esc(p.priceCta)}</a>` : legal ? '' : `<a class="btn btn-gold btn-lg" href="${APP_URL}">${esc(t.ctaDemo)} ${icons.arrow(18)}</a><a class="btn btn-ghost btn-lg" href="${href(lang, 'demo')}">${esc(t.labels.demo)}</a>`;
   const note = p.note ? `<section class="gsec"><div class="wrap"><p class="note rv" data-rv><span class="tag muted">${esc(route === 'product' ? t.sample : t.labels[route])}</span> ${esc(p.note)}</p></div></section>` : '';
 
   // Fixed-price services table (only on pages whose dictionary carries `prices`).
@@ -35,5 +35,21 @@ export function renderGeneric({ lang, t, x, route }) {
   </div>
 </section>` : '';
 
-  return pageHero({ kicker: p.kicker, title: esc(p.title), sub: p.sub, ctas }) + prices + sections + note + cta;
+  return pageHero({ kicker: p.kicker, title: esc(p.title), sub: p.sub, ctas }) + (['about', 'services'].includes(route) ? operatorProof(lang, t) : '') + prices + sections + note + cta;
+}
+
+export function operatorProof(lang, t) {
+  const ar = lang === 'ar';
+  return `
+<aside class="wrap operator-proof" id="operator-proof" aria-labelledby="operator-name">
+  <div>
+    <strong id="operator-name">${ar ? 'مشغّل البرنامج · فين سويت للتكنولوجيا' : 'Software operator · Finsuite technologies'}</strong>
+    <p>${ar ? 'رخصة تصميم برمجيات صادرة عن دائرة الاقتصاد والسياحة بدبي' : 'Software design licence issued by Dubai Economy and Tourism'}</p>
+    <a href="${href(lang, 'privacy')}">${esc(t.labels.privacy)}</a> · <a href="${href(lang, 'contact')}">${esc(t.labels.contact)}</a>
+  </div>
+  <div>
+    <p>${ar ? 'أدخل رقم الرخصة' : 'Enter licence number'} <b dir="ltr">1653679</b></p>
+    <a href="https://app.invest.dubai.ae/search-license" target="_blank" rel="noopener noreferrer">${ar ? 'تحقّق عبر بوابة استثمر في دبي' : 'Check on Invest in Dubai'} ↗</a>
+  </div>
+</aside>`;
 }

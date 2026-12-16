@@ -1,6 +1,7 @@
+import { operatorProof } from './generic.mjs';
 import { esc, attr, icons, badge } from '../lib/html.mjs';
 import { assertBankIban, formatIban } from '../lib/iban.mjs';
-import { href, APP_URL, ZIINA, PHONE, PHONE_E164, pageHero, sectionHead, ctaBand, sampleNote } from '../lib/layout.mjs';
+import { href, APP_URL, PHONE, PHONE_E164, pageHero, sectionHead, ctaBand, sampleNote } from '../lib/layout.mjs';
 import { fmtDate, fmtDay, money } from '../lib/fmt.mjs';
 
 const frameBar = (t, label) => `<div class="bar"><i></i><i></i><i></i><span class="url">app.taxcheck.ae · ${esc(label)}</span><span class="live"><i></i>${esc(t.sample)}</span></div>`;
@@ -230,7 +231,7 @@ export function renderPricing({ lang, t, x, data }) {
     <div class="plans">${p.plans.map(plan).join('')}</div>
     ${p.howToPay ? `<p class="note rv" data-rv style="text-align:center;margin-top:20px">${esc(bankOn && p.howToPayBank ? p.howToPayBank : p.howToPay)}</p>` : ''}
   </div>
-</section>${bankBlock(lang, t, data)}
+</section>${operatorProof(lang, t)}${bankBlock(lang, t, data)}
 <section style="padding-top:8px">
   <div class="wrap">
     ${sectionHead(p.serviceKicker, sv.name, sv.d)}
@@ -240,10 +241,9 @@ export function renderPricing({ lang, t, x, data }) {
       <ul class="list" style="margin-top:18px">${sv.f.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
       <p class="note" style="margin-top:18px">${esc(sv.note)}</p>
       <div class="acts2" style="margin-top:20px">
-        <button type="button" class="btn btn-gold btn-lg" data-open="planModal">${esc(sv.cta)} ${icons.arrow(16)}</button>
-        <a class="btn btn-ghost btn-lg" href="${href(lang, 'contact')}">${esc(p.ctaEnt)}</a>
+        <a class="btn btn-gold btn-lg" href="${href(lang, 'contact')}">${esc(sv.cta)} ${icons.arrow(16)}</a>
+        <a class="btn btn-ghost btn-lg" href="${href(lang, 'services')}">${esc(t.labels.services)}</a>
       </div>
-      <span class="ziina" style="margin-top:12px;display:block">${icons.lock(14)} ${esc(x.payZiina)} · <b>@taxcheck</b></span>
     </div>
   </div>
 </section>
@@ -257,19 +257,7 @@ export function renderPricing({ lang, t, x, data }) {
     </div>
   </div>
 </section>
-<div class="modal" id="planModal" role="dialog" aria-modal="true" aria-labelledby="planModalT" hidden>
-  <div class="box">
-    <button type="button" class="x" data-close aria-label="${attr(t.close)}">${icons.close(18)}</button>
-    <span class="tag gold">${esc(sv.name)}</span>
-    <h3 id="planModalT" style="margin-top:12px">${esc(sv.pm)} <small style="font-size:15px;color:var(--muted);font-weight:500">${esc(x.perReturn)}</small></h3>
-    <p>${esc(sv.d)}</p>
-    <p class="ziina" style="margin-top:14px">${icons.lock(14)} ${esc(x.ziinaHandle)}: <b>@taxcheck</b></p>
-    <div class="acts2">
-      <a class="btn btn-gold btn-lg" href="${ZIINA}" rel="noopener" target="_blank">${esc(x.payZiina)} ${icons.arrow(16)}</a>
-      <a class="btn btn-ghost btn-lg" href="${href(lang, 'contact')}">${esc(p.ctaEnt)}</a>
-    </div>
-  </div>
-</div>` + ctaBand(lang, t, t.home.pricingPrev.title, t.home.pricingPrev.note, t.ctaDemo, APP_URL, p.ctaEnt, href(lang, 'contact'));
+` + ctaBand(lang, t, t.home.pricingPrev.title, t.home.pricingPrev.note, t.ctaDemo, APP_URL, p.ctaEnt, href(lang, 'contact'));
 }
 
 // ---------------- e-Invoicing ----------------
