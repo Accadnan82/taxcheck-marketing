@@ -1,6 +1,7 @@
+import { operatorProof } from './generic.mjs';
 import { esc, attr, icons, badge } from '../lib/html.mjs';
 import { assertBankIban, formatIban } from '../lib/iban.mjs';
-import { href, APP_URL, ZIINA, PHONE, PHONE_E164, pageHero, sectionHead, ctaBand, sampleNote } from '../lib/layout.mjs';
+import { href, APP_URL, PHONE, PHONE_E164, pageHero, sectionHead, ctaBand, sampleNote } from '../lib/layout.mjs';
 import { fmtDate, fmtDay, money } from '../lib/fmt.mjs';
 
 const frameBar = (t, label) => `<div class="bar"><i></i><i></i><i></i><span class="url">app.taxcheck.ae · ${esc(label)}</span><span class="live"><i></i>${esc(t.sample)}</span></div>`;
@@ -98,23 +99,35 @@ export function renderACC({ lang, t, x, data }) {
   const a = t.acc;
   const rows = data.taxpayers.map((tp) => `<tr data-name="${attr(t.tpNames[tp.id].toLowerCase())}" data-risk="${tp.risk}"><td><input type="checkbox" aria-label="${attr(t.tpNames[tp.id])}"></td><td><b>${esc(t.tpNames[tp.id])}</b></td><td>${esc(t.taxType[tp.type])}</td><td>${esc(t.period[tp.period])}</td><td class="num">${esc(fmtDate(lang, tp.due))}</td><td>${badge(tp.status, t.status[tp.status])}</td><td>${esc(t.reviewers[tp.id])}</td><td>${badge(tp.risk, t.risk[tp.risk])}</td><td class="num">${tp.open}</td></tr>`).join('');
   const cal = [...data.taxpayers].sort((p, q) => p.due.localeCompare(q.due)).map((tp) => `<div class="ev ${tp.status === 'overdue' ? 'bad' : tp.risk === 'high' ? 'warn' : ''} rv" data-rv><div class="dt">${esc(fmtDay(lang, tp.due))}</div><div class="who">${esc(t.tpNames[tp.id])}</div><div class="what">${esc(t.taxType[tp.type])} · ${esc(t.period[tp.period])}</div></div>`).join('');
-  return pageHero({ kicker: a.kicker, title: esc(a.title), sub: a.sub, ctas: `<a class="btn btn-gold btn-lg" href="${APP_URL}">${esc(t.ctaDemo)} ${icons.arrow(18)}</a><a class="btn btn-ghost btn-lg" href="${href(lang, 'demo')}">${esc(t.labels.demo)}</a>` }) + `
+  const ar = lang === 'ar';
+  const reviewOptions = [...new Set(Object.values(t.reviewers))].map(name => `<option>${esc(name)}</option>`).join('');
+  return pageHero({ kicker: a.kicker, title: esc(a.title), sub: a.sub, ctas: `<a class="btn btn-gold btn-lg" href="#book">${ar ? 'جرّب لوحة العملاء' : 'Try the sample portfolio'} ${icons.arrow(18)}</a><a class="btn btn-ghost btn-lg" href="${href(lang, 'demo')}">${ar ? 'اطلب عرضاً لمكتبك' : 'Request a firm demo'}</a>` }) + `
 <section style="padding-top:20px">
   <div class="wrap">
-    <div class="frame rv" data-rv id="book">${frameBar(t, t.labels.accountants)}
+    <div class="frame rv" data-rv id="book" tabindex="-1">${frameBar(t, t.labels.accountants)}
       <div class="fbody">
+        <div class="book-intro">
+          <div><strong>${ar ? 'ابدأ بالملفات الأعلى خطورة' : 'Start with high-risk returns'}</strong>
+          <p class="note">${ar ? 'التغييرات تجريبية وتُمسح عند تحديث الصفحة. لا تُرسل رسائل إلى العملاء.' : 'Changes reset on refresh. No client emails are sent.'}</p></div>
+          <button type="button" class="btn btn-ghost" id="tpHigh" aria-pressed="false">${ar ? 'المخاطر المرتفعة فقط' : 'High risk only'}</button>
+        </div>
         <div class="toolbar">
           <label class="search">${icons.search(16)}<input type="search" id="tpSearch" placeholder="${attr(a.searchPh)}" aria-label="${attr(a.searchPh)}"></label>
           <select id="tpFilter" aria-label="${attr(a.filterAll)}"><option value="">${esc(a.filterAll)}</option><option value="high">${esc(t.risk.high)}</option><option value="med">${esc(t.risk.med)}</option><option value="low">${esc(t.risk.low)}</option></select>
-          <span class="sel" id="tpSel"><b>0</b> ${esc(a.selected)}</span>
+          <span class="sel" id="tpSel" aria-live="polite"><b>0</b> ${esc(a.selected)}</span>
+          <select id="tpReviewer" aria-label="${esc(a.cols[6])}"><option value="">${ar ? 'اختر المراجع' : 'Choose reviewer'}</option>${reviewOptions}</select>
           <button type="button" class="btn btn-ghost" id="tpAssign" disabled>${esc(a.actAssign)}</button>
           <button type="button" class="btn btn-teal" id="tpExport" disabled>${icons.download(16)} ${esc(a.actExport)}</button>
-          <span class="toast" id="tpToast">${esc(a.exportDone)}</span>
+          <span class="toast" role="status" id="tpToast">${esc(a.exportDone)}</span>
         </div>
-        <div class="tbl-wrap"><table class="tbl" id="tpTable"><thead><tr>${a.cols.map((c, i) => `<th${i === 8 ? ' class="num"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table><div class="empty" id="tpEmpty" hidden>${esc(a.empty)}</div></div>
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="${esc(a.title)}"><table class="tbl" id="tpTable"><thead><tr>${a.cols.map((c, i) => `<th${i === 8 ? ' class="num"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table><div class="empty" id="tpEmpty" hidden>${esc(a.empty)}</div></div>
       </div>
     </div>
-    ${sampleNote(t, t.pages.product.note)}
+    <div class="firm-offer">
+      <div><h2>${ar ? 'كم مكلّفاً يدير مكتبك؟' : 'How many taxpayers does your firm manage?'}</h2>
+      <p>${ar ? 'قارن تكلفة الباقات السنوية أو اطلب عرضاً يناسب مكتبك.' : 'Compare annual plans or ask for a walkthrough for your team.'}</p></div>
+      <div class="firm-options">${t.pricing.plans.slice(1).map((pl,i)=>`<a href="${href(lang,'pricing')}#plan-${i+1}"><span>${esc(pl.f[0])}</span><strong>${esc(pl.name)}</strong><span>${esc(pl.pm)} ${ar ? 'سنوياً' : 'per year'}</span></a>`).join('')}</div>
+    </div>
   </div>
 </section>
 <section style="padding-top:0">
@@ -125,7 +138,7 @@ export function renderACC({ lang, t, x, data }) {
 </section>
 <section style="padding-top:0">
   <div class="wrap grid g3">${a.workflow.map((w, i) => `<div class="card spot rv" data-rv><div class="ic">${[icons.users(20), icons.doc(20), icons.chart(20)][i]}</div><h3>${esc(w.h)}</h3><p>${esc(w.p)}</p></div>`).join('')}</div>
-</section>` + ctaBand(lang, t, t.home.workflow.title, t.home.workflow.p, t.ctaDemo, APP_URL, t.labels.demo, href(lang, 'demo'));
+</section>` + ctaBand(lang, t, ar ? 'جرّب مراجعة إقرار مع فريقك' : 'Review a return with your team', ar ? 'نستخدم بيانات افتراضية في العرض. لا حاجة إلى ملفات عملائك.' : 'We use sample data for the demo. No client documents needed.', t.labels.demo, href(lang, 'demo'), t.ctaDemo, APP_URL);
 }
 
 // ---------------- Dashboard ----------------
@@ -195,7 +208,7 @@ export function renderPricing({ lang, t, x, data }) {
   const bankOn = !!assertBankIban((data.bank || {}).iban);
   const sv = p.service;
   const plan = (pl, index) => `
-<div class="plan ${pl.pop ? 'pop' : ''} rv" data-rv>
+<div id="plan-${index}" style="scroll-margin-top:100px" class="plan ${pl.pop ? 'pop' : ''} rv" data-rv>
   ${pl.pop ? `<span class="ribbon">${esc(p.popular)}</span>` : pl.tag ? `<span class="tag teal">${esc(pl.tag)}</span>` : ''}
   <div><h3>${esc(pl.name)}</h3><p class="d">${esc(pl.d)}</p></div>
   <div class="price"><span class="amt">${esc(pl.pm)}</span>${pl.per ? `<span class="per">${esc(pl.per)}</span>` : ''}</div>
@@ -203,16 +216,22 @@ export function renderPricing({ lang, t, x, data }) {
   ${pl.wa
     ? `<a class="btn btn-gold btn-lg" href="${href(lang,'contact')}?plan=${['','Basic','Professional','Firm'][index]}#contactForm">${lang === 'ar' ? 'اطلب الاشتراك' : 'Request subscription'} · ${esc(pl.name)}</a>
        <a class="btn btn-ghost" href="https://wa.me/${PHONE_E164}?text=${encodeURIComponent(pl.wa)}" rel="noopener" target="_blank">${icons.wa(16)} ${esc(p.ctaWa)} ${esc(pl.name)}</a>`
-    : `<a class="btn btn-gold btn-lg" href="${APP_URL}">${esc(p.cta)} ${esc(pl.name)} ${icons.arrow(16)}</a>`}${!pl.wa ? `<span class="ziina">${lang === 'ar' ? 'اختر «العربية» وأدخل بريدك وكلمة المرور. راجع الشروط والخصوصية، وإذا وافقت عليهما حدّد المربّع واضغط «إنشاء حساب».' : 'Enter your email and password. Review the terms and privacy policy. If you agree, tick the box and choose “Create account”.'}</span>` : ''}${pl.foot ? `<span class="ziina">${esc(pl.foot)}</span>` : ''}
+    : `<a class="btn btn-gold btn-lg" href="${APP_URL}">${esc(p.cta)} ${esc(pl.name)} ${icons.arrow(16)}</a>`}${!pl.wa ? `<span class="ziina">${lang === 'ar' ? 'أدخل بريدك وكلمة المرور لإنشاء حسابك المجاني.' : 'Create your free account with an email and password.'}</span>` : ''}${pl.foot ? `<span class="ziina">${esc(pl.foot)}</span>` : ''}
 </div>`;
   const comp = p.compRows.map((r) => `<tr><td>${esc(r.l)}</td>${r.v.map((v) => `<td class="num" style="text-align:start">${esc(v)}</td>`).join('')}</tr>`).join('');
   return pageHero({ kicker: p.kicker, title: esc(p.title), sub: p.sub }) + `
 <section style="padding-top:24px">
   <div class="wrap">
+    <nav aria-label="${lang === 'ar' ? 'اختيار الباقة' : 'Find a plan'}" style="max-width:900px;margin:0 auto 24px">
+      <h2 style="font-size:1.2rem;margin-bottom:12px">${lang === 'ar' ? 'كم مكلّفاً تدير؟' : 'How many taxpayers do you manage?'}</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        ${p.plans.slice(1).map((pl,i)=>`<a class="btn btn-ghost" href="#plan-${i+1}">${(lang==='ar'?['واحد، إقرارات متعددة','من 2 إلى 5','أكثر من 5']:['One, multiple returns','2 to 5','More than 5'])[i]} · ${esc(pl.name)}</a>`).join('')}
+      </div>
+    </nav>
     <div class="plans">${p.plans.map(plan).join('')}</div>
     ${p.howToPay ? `<p class="note rv" data-rv style="text-align:center;margin-top:20px">${esc(bankOn && p.howToPayBank ? p.howToPayBank : p.howToPay)}</p>` : ''}
   </div>
-</section>${bankBlock(lang, t, data)}
+</section>${operatorProof(lang, t)}${bankBlock(lang, t, data)}
 <section style="padding-top:8px">
   <div class="wrap">
     ${sectionHead(p.serviceKicker, sv.name, sv.d)}
@@ -222,10 +241,9 @@ export function renderPricing({ lang, t, x, data }) {
       <ul class="list" style="margin-top:18px">${sv.f.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
       <p class="note" style="margin-top:18px">${esc(sv.note)}</p>
       <div class="acts2" style="margin-top:20px">
-        <button type="button" class="btn btn-gold btn-lg" data-open="planModal">${esc(sv.cta)} ${icons.arrow(16)}</button>
-        <a class="btn btn-ghost btn-lg" href="${href(lang, 'contact')}">${esc(p.ctaEnt)}</a>
+        <a class="btn btn-gold btn-lg" href="${href(lang, 'contact')}">${esc(sv.cta)} ${icons.arrow(16)}</a>
+        <a class="btn btn-ghost btn-lg" href="${href(lang, 'services')}">${esc(t.labels.services)}</a>
       </div>
-      <span class="ziina" style="margin-top:12px;display:block">${icons.lock(14)} ${esc(x.payZiina)} · <b>@taxcheck</b></span>
     </div>
   </div>
 </section>
@@ -239,19 +257,7 @@ export function renderPricing({ lang, t, x, data }) {
     </div>
   </div>
 </section>
-<div class="modal" id="planModal" role="dialog" aria-modal="true" aria-labelledby="planModalT" hidden>
-  <div class="box">
-    <button type="button" class="x" data-close aria-label="${attr(t.close)}">${icons.close(18)}</button>
-    <span class="tag gold">${esc(sv.name)}</span>
-    <h3 id="planModalT" style="margin-top:12px">${esc(sv.pm)} <small style="font-size:15px;color:var(--muted);font-weight:500">${esc(x.perReturn)}</small></h3>
-    <p>${esc(sv.d)}</p>
-    <p class="ziina" style="margin-top:14px">${icons.lock(14)} ${esc(x.ziinaHandle)}: <b>@taxcheck</b></p>
-    <div class="acts2">
-      <a class="btn btn-gold btn-lg" href="${ZIINA}" rel="noopener" target="_blank">${esc(x.payZiina)} ${icons.arrow(16)}</a>
-      <a class="btn btn-ghost btn-lg" href="${href(lang, 'contact')}">${esc(p.ctaEnt)}</a>
-    </div>
-  </div>
-</div>` + ctaBand(lang, t, t.home.pricingPrev.title, t.home.pricingPrev.note, t.ctaDemo, APP_URL, p.ctaEnt, href(lang, 'contact'));
+` + ctaBand(lang, t, t.home.pricingPrev.title, t.home.pricingPrev.note, t.ctaDemo, APP_URL, p.ctaEnt, href(lang, 'contact'));
 }
 
 // ---------------- e-Invoicing ----------------

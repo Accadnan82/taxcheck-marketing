@@ -58,6 +58,20 @@ for (const lang of ['en','ar']) {
     assert.ok(mail.key.startsWith('receipt/'+kind+'/'));
   }
 }
+const confirmationKeys = new Set();
+for (const lang of ['en','ar']) {
+  const page = read('dist/' + (lang === 'ar' ? 'ar/' : '') + 'contact/index.html');
+  for (const [plan, arabic] of Object.entries({Basic:'الأساسية',Professional:'الاحترافية',Firm:'المكاتب'})) {
+    assert.ok(page.includes('data-summary="' + plan + '"'));
+    await run({...lead,kind:'subscription',lang,plan,company:'Sample office'});
+    const receipt = receipts.at(-1);
+    assert.ok(receipt.text.includes(lang === 'ar' ? arabic : plan));
+    assert.ok(!receipt.text.includes('Sample office'));
+    assert.ok(outgoing.text.includes('Company: Sample office'));
+    confirmationKeys.add(receipt.key);
+  }
+}
+assert.equal(confirmationKeys.size,6);
 for(const bad of [{email:'a@example.org,b@example.com'},{website:'bot'},{kind:'contact',message:''},{kind:'subscription',plan:'Invalid'},{message:'a'.repeat(3001)}]){
   assert.equal((await run({...lead,...bad})).status,400);
 }

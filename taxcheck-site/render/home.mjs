@@ -1,3 +1,4 @@
+import { operatorProof } from './generic.mjs';
 import { esc, attr, icons, badge, fmtNum } from '../lib/html.mjs';
 import { href, APP_URL, sectionHead, ctaBand, sampleNote } from '../lib/layout.mjs';
 import { fmtDate, money } from '../lib/fmt.mjs';
@@ -223,5 +224,5 @@ export function renderHome({ lang, t, x, data }) {
 
   const close = ctaBand(lang, t, h.close.title, h.close.sub, h.ctaStart, APP_URL, t.ctaCheck, '#riskcheck');
 
-  return [hero, outcomes, answers, riskWizard(lang, t, x), scenarios, how, preview(lang, t, data), trio, workflow, explain, services, trust, pricingPrev, faq, close].join('\n');
+  return [hero, operatorProof(lang, t), outcomes, answers, riskWizard(lang, t, x), scenarios, how, preview(lang, t, data), trio, workflow, explain, services, trust, pricingPrev, faq, close].join('\n');
 }

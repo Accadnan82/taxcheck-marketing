@@ -15,7 +15,7 @@
    "dashboard": "Dashboard",
    "accountants": "For Accountants",
    "businesses": "For Businesses",
-   "services": "Financial & Accounting Services",
+   "services": "Accounting services",
    "einvoicing": "UAE e-Invoicing Readiness",
    "pricing": "Pricing",
    "demo": "Request a Demo",
@@ -151,7 +151,7 @@
    "heroL2": "before you file.",
    "heroSub": "Check VAT and Corporate Tax figures against your documents. See where the numbers differ, which records to review and why.",
    "ctaStart": "Start free →",
-   "ctaNote": "One free return. No card or time limit. On the next screen, choose “Create account”.",
+   "ctaNote": "One free return. No card or time limit.",
    "outcomes": {
     "items": [
      {
@@ -568,32 +568,32 @@
     }
    },
    "services": {
-    "kicker": "08 · Beyond software",
-    "title": "Human help when you want it",
-    "p": "Software structures and checks the data. When you need hands, our accounting team prepares, reconciles, and reviews — clearly separated from the product.",
+    "kicker": "08 · Accounting services",
+    "title": "Need help reconciling your figures?",
+    "p": "Use TaxCheck on its own or request accounting support alongside it. We agree the work, fee and delivery date with you separately.",
     "items": [
      "Bookkeeping & monthly accounting",
      "VAT and Corporate Tax return preparation and review",
      "Tax data cleanup and reconciliation",
      "Compliance health checks"
     ],
-    "link": "View services"
+    "link": "See services and fees"
    },
    "trust": {
     "kicker": "09 · Security & trust",
-    "title": "Your data, treated like the record it is",
+    "title": "What to check before you sign up",
     "items": [
      {
-      "h": "Encrypted",
-      "p": "Data encrypted in transit and at rest, with role-based access controls."
+      "h": "Can I try it privately?",
+      "p": "We use sample data in the demo. Keep your invoices, banking details and login credentials out of the request."
      },
      {
-      "h": "Auditable",
-      "p": "Every finding, edit, and resolution is logged in an audit trail you can export."
+      "h": "Can I check the figures?",
+      "p": "In the example above, compare AED 12,500 in the register with AED 12,000 in the draft. The AED 500 difference is a prompt to investigate."
      },
      {
-      "h": "Transparent",
-      "p": "Interface previews on this site use labelled sample data. Legal references carry source dates."
+      "h": "Who files the return?",
+      "p": "You or your authorised representative review the findings and submit the return. TaxCheck does not submit it for you."
      }
     ],
     "link": "Read the security overview"
@@ -787,12 +787,12 @@
       ]
      }
     ],
-    "note": "When findings need professional judgement, bring your advisor — or use our services team."
+    "note": "Discuss findings that require professional judgement with your advisor."
    },
    "services": {
     "kicker": "Financial & Accounting Services",
-    "title": "Software plus professional support",
-    "sub": "The product checks your data. Our services team — separate from the software — does the accounting work when you want hands, not just findings.",
+    "title": "Accounting support alongside TaxCheck",
+    "sub": "Use TaxCheck on its own or request accounting support alongside it. We agree the work, fee and delivery date with you separately.",
     "sections": [
      {
       "h": "Accounting",
@@ -915,7 +915,7 @@
       ]
      }
     ],
-    "note": "Services are delivered by accounting professionals. TaxCheck does not provide licensed tax-agent representation unless expressly agreed in writing.",
+    "note": "A service request does not authorise filing or representation before the Federal Tax Authority.",
     "priceKicker": "Published prices",
     "priceTitle": "Four services, priced up front",
     "priceSub": "Everything else is on request — each case is quoted after a short call.",
@@ -1003,12 +1003,12 @@
         "p": "Your data is stored in the European Union (Ireland), on AWS infrastructure operated by Supabase. It does not sit in the UAE today. We would rather tell you that than imply otherwise."
        },
        {
-        "h": "Transfers",
-        "p": "Where data leaves the UAE it goes only to providers contractually bound to protect it to a standard consistent with the UAE Personal Data Protection Law, Federal Decree-Law No. 45 of 2021."
+        "h": "Before uploading",
+        "p": "If your organisation requires UAE-only storage, check your requirements before uploading any records."
        },
        {
-        "h": "Sub-processors",
-        "p": "Named in full on the Privacy page — Supabase, Vercel, Anthropic, Sentry and Ziina — not hidden behind the phrase “trusted partners”."
+        "h": "Demo requests",
+        "p": "We use sample data in the demo. Keep your invoices, banking details and login credentials out of the request."
        }
       ]
      },
@@ -1075,8 +1075,8 @@
     "sub": "TaxCheck is built in Dubai for the people who prepare, review and answer for tax filings.",
     "sections": [
      {
-      "h": "Who builds it",
-      "p": "One person, in Dubai — an accountant who writes the code. That is the whole team today, and saying so is the same discipline the product applies to your numbers: state what is there, not what sounds better. When it grows, this page changes first."
+      "h": "What the licence covers",
+      "p": "The Dubai licence lists Computer Systems & Communication Equipment Software Design. The licence link below lets you check the operator’s details."
      },
      {
       "h": "What we do",
@@ -1135,6 +1135,10 @@
      {
       "h": "Who else sees it",
       "p": "A small number of processors, each bound to protect your data and to use it only on our instructions: Supabase (database, file storage and authentication), Vercel (hosting), Anthropic (reads uploaded documents to extract the figures — content sent for extraction is not used to train models), Sentry (error monitoring) and Ziina (payments). We do not sell your data, and we do not share it with the Federal Tax Authority or any other authority unless the law compels us."
+     },
+     {
+      "h": "When you contact us",
+      "p": "Resend handles form emails and confirmations. Demo and subscription requests may also be recorded in HubSpot, including contact details, company and message. The general contact form skips this CRM step. We use Google Tag Manager for site interactions. WhatsApp links open an external service. Please omit tax records and payment details."
      },
      {
       "h": "Where it is held",
@@ -1547,8 +1551,8 @@
   },
   "acc": {
    "kicker": "For Accountants",
-   "title": "Run the whole book, not one return at a time",
-   "sub": "Taxpayers, periods, deadlines, reviewers, risk, and outstanding actions — filterable, assignable, exportable.",
+   "title": "Which client needs your attention first?",
+   "sub": "Try a sample portfolio of six clients. Filter by risk, assign a reviewer and download a report without uploading any client data.",
    "searchPh": "Search taxpayers…",
    "filterAll": "All risk levels",
    "cols": [
@@ -1563,23 +1567,23 @@
     "Open items"
    ],
    "selected": "selected",
-   "actAssign": "Assign reviewer",
-   "actExport": "Export client report",
-   "exportDone": "Report queued — check your email in a minute.",
+   "actAssign": "Assign",
+   "actExport": "Download CSV",
+   "exportDone": "Sample download started.",
    "empty": "No taxpayers match this filter.",
-   "calTitle": "Sample return calendar · 2026",
+   "calTitle": "Sample calendar · 2026 dates for illustration only",
    "workflow": [
     {
-     "h": "Team workflow",
-     "p": "Assign returns to reviewers, track open findings per person, and see who is blocked."
+     "h": "Prioritise reviews",
+     "p": "Filter for high risk to see which returns have outstanding questions."
     },
     {
-     "h": "Client-ready reports",
-     "p": "Export a findings and status summary with your firm’s framing, ready for the client meeting."
+     "h": "Split the work",
+     "p": "Select one or more returns and choose a reviewer for the next check."
     },
     {
-     "h": "Portfolio risk",
-     "p": "Risk levels roll up across the book, so the riskiest client is never a surprise."
+     "h": "Take a report to the meeting",
+     "p": "Download the selected rows with their status, deadlines and open item counts."
     }
    ],
    "seoTitle": "Tax software for UAE accounting firms and tax agents",
@@ -1638,7 +1642,7 @@
     "m": "",
     "y": ""
    },
-   "popular": "Most chosen",
+   "popular": "Up to 5 taxpayers",
    "cta": "Start with",
    "ctaEnt": "Talk to us",
    "plans": [
@@ -1689,7 +1693,7 @@
      "py": "AED 1,500",
      "per": "per year",
      "tag": "",
-     "d": "Several entities, or an accounting practice starting out. Founding price locked for the life of your subscription — first 50 accounts.",
+     "d": "For two to five taxpayers. At five, the annual price works out to AED 300 per taxpayer.",
      "pop": true,
      "f": [
       "5 taxpayers",
@@ -1697,8 +1701,7 @@
       "Everything in Basic",
       "AI Tax Assistant — 50 queries a day",
       "Trial balance → Corporate Tax return mapping",
-      "Priority email support",
-      "Founding price locked for life"
+      "Priority email support"
      ],
      "foot": "Billed yearly.",
      "wa": "Hello, I would like to subscribe to the Professional plan (AED 1,500 per year)."
@@ -1858,20 +1861,17 @@
     "name": "Pre-Filing Review",
     "pm": "AED 2,500",
     "py": "AED 2,500",
-    "d": "One return, read by a person before you file. A written report within 48 hours, every finding cited to its article.",
-    "cta": "Book a review",
+    "d": "Request a second review of one return before filing. Confirm the scope, reviewer and delivery date with us before payment.",
+    "cta": "Ask about a review",
     "link": "https://pay.ziina.com/taxcheck/D8rt-YjQc",
     "f": [
-     "Any Corporate Tax or VAT return, any size",
-     "Written report within 48 hours",
-     "Every finding cited to its article",
-     "What is missing, listed specifically",
-     "Your penalty exposure if filed as it stands",
-     "Free if no finding can be cited to the law"
+     "Corporate Tax or VAT return",
+     "A written report with findings and references",
+     "A list of missing information"
     ],
     "note": "A review, not a filing. TaxCheck does not submit anything to the FTA and does not act as your tax agent — you review, approve and file. The report is an independent second read of your figures against the published legislation."
    },
-   "serviceKicker": "Reviewed by a person",
+   "serviceKicker": "Review service",
    "ctaWa": "Subscribe to",
    "howToPay": "Request a plan here or on WhatsApp. We confirm your company details and send a secure payment link. Your account is activated after payment.",
    "howToPayBank": "Request a plan here or on WhatsApp. We confirm your company details and send an invoice. Pay by bank transfer or secure link to activate your account.",
@@ -2077,7 +2077,7 @@
   "contact": {
    "kicker": "Contact",
    "title": "Talk to us",
-   "sub": "Questions about the product, services, or a partnership — we answer within one business day.",
+   "sub": "Ask about the software or accompanying accounting services. Please leave out confidential documents and payment information.",
    "cells": [
     {
      "h": "Email",
@@ -2385,7 +2385,7 @@
    "dashboard": "لوحة التحكم",
    "accountants": "للمحاسبين",
    "businesses": "للشركات",
-   "services": "الخدمات المالية والمحاسبية",
+   "services": "الخدمات المحاسبية",
    "einvoicing": "الجاهزية للفوترة الإلكترونية",
    "pricing": "الأسعار",
    "demo": "اطلب عرضاً تجريبياً",
@@ -2521,7 +2521,7 @@
    "heroL2": "قبل التقديم.",
    "heroSub": "طابق أرقام ضريبة القيمة المضافة وضريبة الشركات مع مستنداتك. اعرف أين يظهر الفرق، وما سببه، وأيّ مستند يحتاج إلى مراجعة.",
    "ctaStart": "ابدأ مجاناً ←",
-   "ctaNote": "إقرار مجاني بلا بطاقة أو حد زمني. في الشاشة التالية اختر «العربية» ثم «إنشاء حساب».",
+   "ctaNote": "إقرار مجاني بلا بطاقة أو حد زمني.",
    "outcomes": {
     "items": [
      {
@@ -2938,32 +2938,32 @@
     }
    },
    "services": {
-    "kicker": "08 · ما بعد البرمجيات",
-    "title": "دعم بشري عندما تحتاجه",
-    "p": "البرنامج ينظم البيانات ويفحصها. وعندما تحتاج إلى من ينفذ، يتولى فريقنا المحاسبي الإعداد والتسوية والمراجعة — بفصل واضح عن المنتج.",
+    "kicker": "08 · خدمات محاسبية",
+    "title": "تحتاج مساعدة في مطابقة الأرقام؟",
+    "p": "استخدم TaxCheck بمفردك أو اطلب معه خدمات محاسبية. نتفق معك بشكل منفصل على نطاق العمل والأتعاب وموعد التسليم.",
     "items": [
      "مسك الدفاتر والمحاسبة الشهرية",
      "إعداد ومراجعة إقرارات القيمة المضافة وضريبة الشركات",
      "تنظيف البيانات الضريبية وتسويتها",
      "فحوص سلامة الامتثال"
     ],
-    "link": "استعرض الخدمات"
+    "link": "استعرض الخدمات والأتعاب"
    },
    "trust": {
     "kicker": "09 · الأمان والثقة",
-    "title": "بياناتك تُعامل كسجل رسمي",
+    "title": "قبل التسجيل، تحقّق بنفسك",
     "items": [
      {
-      "h": "مشفّرة",
-      "p": "تشفير البيانات أثناء النقل وفي حال السكون، مع صلاحيات وصول حسب الدور."
+      "h": "هل أحتاج إلى مشاركة ملفاتي؟",
+      "p": "نستخدم بيانات تجريبية في العرض. لا تُرفق فواتير أو بيانات مصرفية أو كلمات مرور بطلبك."
      },
      {
-      "h": "قابلة للتدقيق",
-      "p": "كل ملاحظة وتعديل ومعالجة تُسجل في سجل تدقيق يمكن تصديره."
+      "h": "كيف أتحقّق من الأرقام؟",
+      "p": "في المثال أعلاه، قارن 12,500 درهم في السجل بـ 12,000 درهم في المسودة. الفرق البالغ 500 درهم يستدعي التحقّق من السبب."
      },
      {
-      "h": "شفافة",
-      "p": "معاينات الواجهة في هذا الموقع تستخدم بيانات تجريبية موسومة، وتحمل المراجع القانونية تواريخ مصادرها."
+      "h": "من يقدّم الإقرار؟",
+      "p": "تراجع أنت أو ممثلك المفوّض النتائج وتتولّى تقديم الإقرار. لا يقدّم TaxCheck الإقرار نيابةً عنك."
      }
     ],
     "link": "اقرأ نظرة الأمان"
@@ -3157,12 +3157,12 @@
       ]
      }
     ],
-    "note": "عندما تحتاج الملاحظات إلى حكم مهني، أشرك مستشارك — أو استعن بفريق خدماتنا."
+    "note": "ناقش الملاحظات التي تحتاج إلى تقدير مهني مع مستشارك."
    },
    "services": {
     "kicker": "الخدمات المالية والمحاسبية",
-    "title": "برمجيات ودعم مهني معاً",
-    "sub": "المنتج يفحص بياناتك. وفريق الخدمات لدينا — المنفصل عن البرنامج — ينجز العمل المحاسبي عندما تريد أيادي عاملة لا ملاحظات فقط.",
+    "title": "خدمات محاسبية مرافقة لبرنامج TaxCheck",
+    "sub": "استخدم TaxCheck بمفردك أو اطلب معه خدمات محاسبية. نتفق معك بشكل منفصل على نطاق العمل والأتعاب وموعد التسليم.",
     "sections": [
      {
       "h": "المحاسبة",
@@ -3285,7 +3285,7 @@
       ]
      }
     ],
-    "note": "تُقدَّم الخدمات بواسطة محاسبين مهنيين. لا يقدم TaxCheck تمثيلاً بوكيل ضريبي مرخص ما لم يُتفق على ذلك كتابةً وصراحةً.",
+    "note": "طلب الخدمة لا يمنح تفويضاً بتقديم الإقرار أو التمثيل أمام الهيئة الاتحادية للضرائب.",
     "priceKicker": "أسعار معلنة",
     "priceTitle": "أربع خدمات بسعر ثابت",
     "priceSub": "وما عداها على الطلب — كل حالة تُسعّر بعد مكالمة قصيرة.",
@@ -3373,12 +3373,12 @@
         "p": "تُحفظ بياناتك في الاتحاد الأوروبي (أيرلندا)، على بنية AWS التي تُشغّلها Supabase. وهي ليست داخل الإمارات اليوم، ونفضّل أن نقول ذلك على أن نوحي بغيره."
        },
        {
-        "h": "نقل البيانات",
-        "p": "حيث تغادر البيانات الدولة، لا تذهب إلا إلى مزوّدين ملتزمين تعاقدياً بحمايتها بمستوى يتسق مع قانون حماية البيانات الشخصية، المرسوم بقانون اتحادي رقم ٤٥ لسنة ٢٠٢١."
+        "h": "قبل رفع الملفات",
+        "p": "إذا كانت مؤسستك تشترط تخزين البيانات داخل الإمارات، راجع متطلباتها قبل رفع أي ملفات."
        },
        {
-        "h": "المعالِجون",
-        "p": "مسمّون بالكامل في صفحة الخصوصية — Supabase وVercel وAnthropic وSentry وZiina — لا خلف عبارة «شركاء موثوقون»."
+        "h": "طلبات العرض",
+        "p": "نستخدم بيانات تجريبية في العرض. لا تُرفق فواتير أو بيانات مصرفية أو كلمات مرور بطلبك."
        }
       ]
      },
@@ -3445,8 +3445,8 @@
     "sub": "يُبنى TaxCheck في دبي لمن يُعدّ الإقرارات ويراجعها ويتحمّل مسؤوليتها.",
     "sections": [
      {
-      "h": "من يبنيه",
-      "p": "شخص واحد، في دبي — محاسب يكتب الكود. هذا كل الفريق اليوم، وقول ذلك هو نفس الانضباط الذي يطبّقه المنتج على أرقامك: قل ما هو موجود، لا ما يبدو أجمل. وحين يكبر، ستتغيّر هذه الصفحة أولاً."
+      "h": "ما النشاط الوارد في الرخصة؟",
+      "p": "النشاط الوارد في رخصة دبي هو تصميم نظم الحاسب الآلي وأجهزة الاتصال. يمكنك التحقق من بيانات المنشأة عبر بوابة دبي."
      },
      {
       "h": "ماذا نفعل",
@@ -3505,6 +3505,10 @@
      {
       "h": "من يطّلع عليها غيرنا",
       "p": "عدد محدود من المعالِجين، كلّ منهم ملتزم بحماية بياناتك وباستخدامها وفق تعليماتنا فقط: Supabase (قاعدة البيانات والتخزين والمصادقة)، وVercel (الاستضافة)، وAnthropic (قراءة المستندات لاستخراج الأرقام — ولا يُستخدم المحتوى المُرسل في تدريب النماذج)، وSentry (مراقبة الأخطاء)، وZiina (المدفوعات). ولا نبيع بياناتك، ولا نشاركها مع الهيئة الاتحادية للضرائب ولا أي جهة أخرى ما لم يُلزمنا القانون."
+     },
+     {
+      "h": "عند التواصل معنا",
+      "p": "نعتمد على Resend لإرسال رسائل النماذج وتأكيداتها. قد تُحفظ طلبات العرض والاشتراك في HubSpot مع بيانات التواصل والشركة والرسالة. يتجاوز نموذج التواصل العام هذه الخطوة. نستخدم Google Tag Manager لتتبّع التفاعلات على الموقع. تفتح روابط واتساب خدمة خارجية. يرجى عدم إرسال سجلات ضريبية أو بيانات الدفع."
      },
      {
       "h": "أين تُحفظ",
@@ -3917,8 +3921,8 @@
   },
   "acc": {
    "kicker": "للمحاسبين",
-   "title": "أدر المحفظة كلها لا إقراراً واحداً",
-   "sub": "الخاضعون للضريبة والفترات والمواعيد والمراجعون والخطورة والإجراءات المعلقة — قابلة للتصفية والإسناد والتصدير.",
+   "title": "أيّ عميل يحتاج إلى مراجعتك أولاً؟",
+   "sub": "جرّب إدارة ملفات ستة عملاء ببيانات افتراضية. رتّب أولوياتك حسب المخاطر، وحدّد المراجع ونزّل التقرير دون رفع بيانات عملائك.",
    "searchPh": "ابحث عن خاضع للضريبة…",
    "filterAll": "كل مستويات الخطورة",
    "cols": [
@@ -3933,23 +3937,23 @@
     "بنود مفتوحة"
    ],
    "selected": "محدد",
-   "actAssign": "إسناد مراجع",
-   "actExport": "تصدير تقرير للعميل",
-   "exportDone": "التقرير قيد الإعداد — راجع بريدك خلال دقيقة.",
+   "actAssign": "إسناد",
+   "actExport": "تنزيل CSV",
+   "exportDone": "بدأ تنزيل التقرير التجريبي.",
    "empty": "لا يطابق أي خاضع للضريبة هذا الفلتر.",
-   "calTitle": "مثال لتقويم الإقرارات لعام 2026",
+   "calTitle": "تقويم تجريبي · تواريخ 2026 للتوضيح فقط",
    "workflow": [
     {
-     "h": "سير عمل الفريق",
-     "p": "أسند الإقرارات إلى المراجعين، وتابع الملاحظات المفتوحة لكل شخص، واعرف من ينتظر ماذا."
+     "h": "رتّب الأولويات",
+     "p": "اختر المخاطر المرتفعة لتعرف أي الإقرارات يحتاج إلى المتابعة."
     },
     {
-     "h": "تقارير جاهزة للعملاء",
-     "p": "صدّر ملخص الملاحظات والحالة بصياغة مكتبك، جاهزاً لاجتماع العميل."
+     "h": "وزّع العمل",
+     "p": "حدّد إقراراً أو أكثر واختر المراجع المسؤول عن الخطوة التالية."
     },
     {
-     "h": "مخاطر المحفظة",
-     "p": "تتجمع مستويات الخطورة عبر المحفظة، فلا يفاجئك العميل الأعلى خطورة أبداً."
+     "h": "جهّز تقرير الاجتماع",
+     "p": "نزّل الصفوف المختارة مع حالة كل إقرار وموعده وعدد الملاحظات المفتوحة."
     }
    ],
    "seoTitle": "برنامج ضريبي لمكاتب المحاسبة والوكلاء الضريبيين في الإمارات",
@@ -4008,7 +4012,7 @@
     "m": "",
     "y": ""
    },
-   "popular": "الأكثر اختياراً",
+   "popular": "حتى 5 مكلفين",
    "cta": "ابدأ بـ",
    "ctaEnt": "تحدث إلينا",
    "plans": [
@@ -4059,7 +4063,7 @@
      "py": "1,500 درهم",
      "per": "سنوياً",
      "tag": "",
-     "d": "عدة منشآت، أو مكتب محاسبة في بدايته. سعر التأسيس مثبّت مدى اشتراكك — لأول 50 حساباً.",
+     "d": "لمكتب يدير من مكلّفين اثنين إلى خمسة. عند إدارة خمسة مكلّفين، تبلغ التكلفة السنوية 300 درهم لكل مكلّف.",
      "pop": true,
      "f": [
       "5 مكلّفين",
@@ -4067,8 +4071,7 @@
       "كل ما في الأساسية",
       "المساعد الضريبي الذكي — 50 استعلاماً يومياً",
       "ربط ميزان المراجعة بإقرار ضريبة الشركات",
-      "دعم ذو أولوية عبر البريد",
-      "سعر التأسيس مثبّت مدى الاشتراك"
+      "دعم ذو أولوية عبر البريد"
      ],
      "foot": "فوترة سنوية.",
      "wa": "مرحباً، أريد الاشتراك في خطة الاحترافية (1,500 درهم سنوياً)."
@@ -4228,20 +4231,17 @@
     "name": "مراجعة ما قبل التقديم",
     "pm": "2,500 درهم",
     "py": "2,500 درهم",
-    "d": "إقرار واحد، يقرأه إنسان قبل أن تقدّمه. تقرير مكتوب خلال 48 ساعة، وكل ملاحظة مسندة إلى مادتها.",
-    "cta": "احجز مراجعة",
+    "d": "اطلب مراجعة إضافية لإقرار واحد قبل تقديمه. تأكّد معنا من نطاق المراجعة واسم المراجع وموعد التسليم قبل الدفع.",
+    "cta": "استفسر عن المراجعة",
     "link": "https://pay.ziina.com/taxcheck/D8rt-YjQc",
     "f": [
-     "أي إقرار ضريبة شركات أو قيمة مضافة، مهما كان حجمه",
-     "تقرير مكتوب خلال 48 ساعة",
-     "كل ملاحظة مسندة إلى مادتها",
-     "ما هو ناقص، مذكوراً باسمه",
-     "انكشافك للغرامات لو قدّمته كما هو",
-     "مجانية إن لم نستطع إسناد أي ملاحظة إلى القانون"
+     "إقرار ضريبة الشركات أو القيمة المضافة",
+     "تقرير مكتوب بالملاحظات والمراجع",
+     "قائمة بالمعلومات الناقصة"
     ],
     "note": "مراجعة، لا تقديم. لا ترسل TaxCheck شيئاً إلى الهيئة الاتحادية للضرائب ولا تعمل وكيلاً ضريبياً عنك — أنت تراجع وتعتمد وتقدّم. والتقرير قراءة ثانية مستقلة لأرقامك مقابل التشريع المنشور."
    },
-   "serviceKicker": "يراجعها إنسان",
+   "serviceKicker": "خدمة مراجعة الإقرارات",
    "ctaWa": "اشترك بـ",
    "howToPay": "اطلب الاشتراك هنا أو عبر واتساب. نتحقق من بيانات شركتك، ونرسل لك رابط دفع آمن، ثم نفعّل حسابك.",
    "howToPayBank": "اطلب الاشتراك هنا أو عبر واتساب. نتحقق من بيانات شركتك ونرسل لك الفاتورة، ثم تدفع بتحويل بنكي أو برابط دفع آمن، ونفعّل حسابك.",
@@ -4447,7 +4447,7 @@
   "contact": {
    "kicker": "اتصل بنا",
    "title": "تحدّث إلينا",
-   "sub": "أسئلة عن المنتج أو الخدمات أو شراكة — نرد خلال يوم عمل واحد.",
+   "sub": "اسأل عن البرنامج أو الخدمات المحاسبية المرافقة. يرجى عدم إرسال مستندات سرّية أو بيانات الدفع.",
    "cells": [
     {
      "h": "البريد",

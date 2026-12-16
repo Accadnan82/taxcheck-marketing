@@ -41,6 +41,10 @@ function navLink(lang, t, route, current, cls = '') {
   return `<a class="${cls}${on}" href="${href(lang, route)}"${on ? ' aria-current="page"' : ''}>${esc(t.labels[route])}</a>`;
 }
 
+function accountUrl(lang, mode) {
+  return `${APP_URL}?auth=${mode}&amp;lang=${lang}`;
+}
+
 export function header(lang, t, route) {
   const other = lang === 'ar' ? 'en' : 'ar';
   const nav = t.navMain.map((r) => navLink(lang, t, r, route)).join('');
@@ -53,8 +57,8 @@ export function header(lang, t, route) {
     <nav class="nav" aria-label="Primary">${nav}</nav>
     <div class="acts">
       <a class="pill" href="${href(other, route)}" lang="${other}" hreflang="${other}" rel="alternate">${esc(t.langToggle)}</a>
-      <a class="btn btn-ghost" href="${APP_URL}">${esc(t.signIn)}</a>
-      <a class="btn btn-gold" href="${APP_URL}">${esc(t.ctaDemo)} ${icons.arrow(16)}</a>
+      <a class="btn btn-ghost" href="${accountUrl(lang, 'signin')}">${esc(t.signIn)}</a>
+      <a class="btn btn-gold" href="${accountUrl(lang, 'signup')}">${esc(t.ctaDemo)} ${icons.arrow(16)}</a>
       <button class="menu" type="button" aria-label="${attr(t.menu)}" aria-expanded="false" aria-controls="mnav" id="menuBtn">${icons.menu(20)}</button>
     </div>
   </div>
@@ -62,8 +66,8 @@ export function header(lang, t, route) {
 <nav class="mnav" id="mnav" aria-label="Mobile">
   ${mnav}
   <div class="mnav-acts">
-    <a class="btn btn-ghost" href="${APP_URL}">${esc(t.signIn)}</a>
-    <a class="btn btn-gold" href="${APP_URL}">${esc(t.ctaDemo)}</a>
+    <a class="btn btn-ghost" href="${accountUrl(lang, 'signin')}">${esc(t.signIn)}</a>
+    <a class="btn btn-gold" href="${accountUrl(lang, 'signup')}">${esc(t.ctaDemo)}</a>
     <a class="pill" href="${href(other, route)}" lang="${other}">${esc(t.langToggle)}</a>
   </div>
 </nav>`;
@@ -155,7 +159,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
 <div class="page">
 ${header(lang, t, route)}
 <main id="main" class="pg pg-${route}">
-${body}
+${body.replaceAll(`href="${APP_URL}"`, `href="${accountUrl(lang, 'signup')}"`)}
 </main>
 ${footer(lang, t)}
 </div>

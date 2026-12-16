@@ -213,7 +213,7 @@ async function createHubSpotDeal(
 }
 
 // The receipt never reflects visitor-supplied text, names or links.
-async function receipt(key, from, email, kind, lang) {
+async function receipt(key, from, email, kind, lang, plan) {
   const ar = lang === "ar";
   const copy = {
     demo: ar ? ["استلمنا طلب العرض", "سنتواصل معك عبر البريد لتحديد موعد العرض. لم يتم حجز موعد بعد."]
@@ -223,8 +223,12 @@ async function receipt(key, from, email, kind, lang) {
     subscription: ar ? ["استلمنا طلب الاشتراك", "سنتواصل معك لتأكيد الباقة وإرسال الفاتورة. لم يتم تحصيل أي مبلغ أو تفعيل الاشتراك."]
                      : ["Subscription request received", "We’ll confirm the plan and send an invoice. No payment or activation has taken place."]
   }[kind];
+  if (kind === "subscription") {
+    const title = ar ? { Basic: "الأساسية", Professional: "الاحترافية", Firm: "المكاتب" }[plan] : plan;
+    copy[1] = (ar ? "طلبت الباقة السنوية " : "You requested the annual plan ") + "«" + title + "».\n\n" + copy[1];
+  }
   const recipient = email.toLowerCase();
-  const hash = createHash("sha256").update(recipient).digest("hex");
+  const hash = createHash("sha256").update([recipient, lang, kind === "subscription" ? plan : ""].join("|")).digest("hex");
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST", signal: AbortSignal.timeout(5000),
@@ -347,7 +351,7 @@ This is an automated message from your TaxCheck marketing website.
       });
     }
 
-    const confirmation = receipt(RESEND_API_KEY, DEMO_FROM_EMAIL, email, kind, lang);
+    const confirmation = receipt(RESEND_API_KEY, DEMO_FROM_EMAIL, email, kind, lang, plan);
     if (kind === "contact") {
       return res.status(200).json({success:true, confirmationSent:await confirmation});
     }
