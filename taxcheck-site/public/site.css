@@ -656,3 +656,13 @@ html[lang="ar"] .timeline .t { letter-spacing: 0; }
   .plans .price .amt {font-size:clamp(34px,10vw,44px)}
   .plans .plan:target {outline-offset:1px}
 }
+.plan-review {background:rgba(46,211,198,.065);border:1px solid rgba(46,211,198,.3);border-radius:14px;padding:16px;font-size:14px}
+.plan-review p {color:var(--ink-2);margin:8px 0;line-height:1.6}
+.plan-line {display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.plan-line strong {font-size:19px}
+.plan-line b,.plan-confirmed strong {color:var(--teal-2)}
+#contactForm [hidden],.plan-review [hidden] {display:none!important}
+#contactForm .field {min-width:0}
+#book .toolbar .toast {flex-basis:100%}
+#book .toolbar .btn {transition:background .15s,color .15s;transform:none}
+#book .toolbar .btn:hover {transform:none}

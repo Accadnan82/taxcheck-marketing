@@ -345,11 +345,32 @@
     var box = form.nextElementSibling;
     var direct = kind === 'demo' || kind === 'contact';
     var plan = form.querySelector('[name="plan"]');
+    var summary = $('.plan-review', form);
     function updatePlan() {
       if (!plan) return;
       var label = form.querySelector('label[for="f-message"]');
       if (!label.dataset.orig) label.dataset.orig = label.textContent;
       label.textContent = label.dataset.orig + (plan.value ? (rtl ? ' (اختياري)' : ' (optional)') : '');
+      if (!summary) return;
+      var subscribing = Boolean(plan.value);
+      summary.hidden = !subscribing;
+      $$('[data-summary]', summary).forEach(function (row) { row.hidden = row.dataset.summary !== plan.value; });
+      $('[data-company]', form).hidden = !subscribing;
+      var send = $('[data-send]', form);
+      send.textContent = subscribing ? (rtl ? 'أرسل طلب الاشتراك' : 'Send subscription request') : send.dataset.default;
+      $$('.pill[lang]').forEach(function (link) {
+        var url = new URL(link.href);
+        if (subscribing) url.searchParams.set('plan', plan.value);
+        else url.searchParams.delete('plan');
+        url.hash = 'contactForm';
+        link.href = url.href;
+      });
+      var current = new URL(location.href);
+      if (subscribing) current.searchParams.set('plan', plan.value);
+      else current.searchParams.delete('plan');
+      if (current.href !== location.href && location.protocol !== 'file:') history.replaceState(history.state, '', current.href);
+      var wrap = label.closest('.field');
+      if (wrap && subscribing) wrap.classList.remove('bad');
     }
     if (plan) {
       var selected = new URLSearchParams(location.search).get('plan');
@@ -388,18 +409,25 @@
         var controller = new AbortController();
         var timer = setTimeout(function () { controller.abort(); }, 20000);
         btn.disabled = true;
+        if (plan) plan.disabled = true;
         form.setAttribute('aria-busy', 'true');
         state.textContent = rtl ? 'جارٍ إرسال الطلب…' : 'Sending request…';
         try {
           var payload = {
             name: val('name'), email: val('email'), lang: rtl ? 'ar' : 'en',
             kind: val('plan') ? 'subscription' : kind, plan: val('plan'), website: val('website'),
+            company: val('plan') ? val('company') : '',
             message: kind === 'contact' ? val('message') : [subject, document.documentElement.lang, val('scope')].filter(Boolean).join(' · ')
           };
           var response = await fetch(endpoint, { method: 'POST', signal: controller.signal,
             headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
           var result = await response.json();
           if (!response.ok || result.success !== true) throw new Error('Unconfirmed');
+          var confirmed = $('.plan-confirmed', box);
+          if (confirmed) {
+            confirmed.hidden = !payload.plan;
+            if (payload.plan) $('strong', confirmed).textContent = $('[data-summary="' + payload.plan + '"] strong', summary).textContent;
+          }
           var receipt = $('.receipt', box);
           if (receipt) receipt.textContent = result.confirmationSent
             ? (rtl ? 'أرسلنا رسالة تأكيد إلى بريدك.' : 'We sent a confirmation email.')
@@ -415,6 +443,7 @@
         } finally {
           clearTimeout(timer);
           btn.disabled = false;
+          if (plan) plan.disabled = false;
           form.removeAttribute('aria-busy');
         }
       }
