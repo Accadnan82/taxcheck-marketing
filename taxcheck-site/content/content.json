@@ -1547,8 +1547,8 @@
   },
   "acc": {
    "kicker": "For Accountants",
-   "title": "Run the whole book, not one return at a time",
-   "sub": "Taxpayers, periods, deadlines, reviewers, risk, and outstanding actions — filterable, assignable, exportable.",
+   "title": "Which client needs your attention first?",
+   "sub": "Try a sample portfolio of six clients. Filter by risk, assign a reviewer and download a report without uploading any client data.",
    "searchPh": "Search taxpayers…",
    "filterAll": "All risk levels",
    "cols": [
@@ -1563,23 +1563,23 @@
     "Open items"
    ],
    "selected": "selected",
-   "actAssign": "Assign reviewer",
-   "actExport": "Export client report",
-   "exportDone": "Report queued — check your email in a minute.",
+   "actAssign": "Assign",
+   "actExport": "Download CSV",
+   "exportDone": "Sample download started.",
    "empty": "No taxpayers match this filter.",
-   "calTitle": "Sample return calendar · 2026",
+   "calTitle": "Sample calendar · 2026 dates for illustration only",
    "workflow": [
     {
-     "h": "Team workflow",
-     "p": "Assign returns to reviewers, track open findings per person, and see who is blocked."
+     "h": "Prioritise reviews",
+     "p": "Filter for high risk to see which returns have outstanding questions."
     },
     {
-     "h": "Client-ready reports",
-     "p": "Export a findings and status summary with your firm’s framing, ready for the client meeting."
+     "h": "Split the work",
+     "p": "Select one or more returns and choose a reviewer for the next check."
     },
     {
-     "h": "Portfolio risk",
-     "p": "Risk levels roll up across the book, so the riskiest client is never a surprise."
+     "h": "Take a report to the meeting",
+     "p": "Download the selected rows with their status, deadlines and open item counts."
     }
    ],
    "seoTitle": "Tax software for UAE accounting firms and tax agents",
@@ -1689,7 +1689,7 @@
      "py": "AED 1,500",
      "per": "per year",
      "tag": "",
-     "d": "Several entities, or an accounting practice starting out. Founding price locked for the life of your subscription — first 50 accounts.",
+     "d": "For two to five taxpayers. At five, the annual price works out to AED 300 per taxpayer.",
      "pop": true,
      "f": [
       "5 taxpayers",
@@ -1697,8 +1697,7 @@
       "Everything in Basic",
       "AI Tax Assistant — 50 queries a day",
       "Trial balance → Corporate Tax return mapping",
-      "Priority email support",
-      "Founding price locked for life"
+      "Priority email support"
      ],
      "foot": "Billed yearly.",
      "wa": "Hello, I would like to subscribe to the Professional plan (AED 1,500 per year)."
@@ -1858,7 +1857,7 @@
     "name": "Pre-Filing Review",
     "pm": "AED 2,500",
     "py": "AED 2,500",
-    "d": "One return, read by a person before you file. A written report within 48 hours, every finding cited to its article.",
+    "d": "Request a second review of one return before filing. Confirm the scope, reviewer and delivery date with us before payment.",
     "cta": "Book a review",
     "link": "https://pay.ziina.com/taxcheck/D8rt-YjQc",
     "f": [
@@ -1871,7 +1870,7 @@
     ],
     "note": "A review, not a filing. TaxCheck does not submit anything to the FTA and does not act as your tax agent — you review, approve and file. The report is an independent second read of your figures against the published legislation."
    },
-   "serviceKicker": "Reviewed by a person",
+   "serviceKicker": "Review service",
    "ctaWa": "Subscribe to",
    "howToPay": "Request a plan here or on WhatsApp. We confirm your company details and send a secure payment link. Your account is activated after payment.",
    "howToPayBank": "Request a plan here or on WhatsApp. We confirm your company details and send an invoice. Pay by bank transfer or secure link to activate your account.",
@@ -3917,8 +3916,8 @@
   },
   "acc": {
    "kicker": "للمحاسبين",
-   "title": "أدر المحفظة كلها لا إقراراً واحداً",
-   "sub": "الخاضعون للضريبة والفترات والمواعيد والمراجعون والخطورة والإجراءات المعلقة — قابلة للتصفية والإسناد والتصدير.",
+   "title": "أيّ عميل يحتاج إلى مراجعتك أولاً؟",
+   "sub": "جرّب إدارة ملفات ستة عملاء ببيانات افتراضية. رتّب أولوياتك حسب المخاطر، وحدّد المراجع ونزّل التقرير دون رفع بيانات عملائك.",
    "searchPh": "ابحث عن خاضع للضريبة…",
    "filterAll": "كل مستويات الخطورة",
    "cols": [
@@ -3933,23 +3932,23 @@
     "بنود مفتوحة"
    ],
    "selected": "محدد",
-   "actAssign": "إسناد مراجع",
-   "actExport": "تصدير تقرير للعميل",
-   "exportDone": "التقرير قيد الإعداد — راجع بريدك خلال دقيقة.",
+   "actAssign": "إسناد",
+   "actExport": "تنزيل CSV",
+   "exportDone": "بدأ تنزيل التقرير التجريبي.",
    "empty": "لا يطابق أي خاضع للضريبة هذا الفلتر.",
-   "calTitle": "مثال لتقويم الإقرارات لعام 2026",
+   "calTitle": "تقويم تجريبي · تواريخ 2026 للتوضيح فقط",
    "workflow": [
     {
-     "h": "سير عمل الفريق",
-     "p": "أسند الإقرارات إلى المراجعين، وتابع الملاحظات المفتوحة لكل شخص، واعرف من ينتظر ماذا."
+     "h": "رتّب الأولويات",
+     "p": "اختر المخاطر المرتفعة لتعرف أي الإقرارات يحتاج إلى المتابعة."
     },
     {
-     "h": "تقارير جاهزة للعملاء",
-     "p": "صدّر ملخص الملاحظات والحالة بصياغة مكتبك، جاهزاً لاجتماع العميل."
+     "h": "وزّع العمل",
+     "p": "حدّد إقراراً أو أكثر واختر المراجع المسؤول عن الخطوة التالية."
     },
     {
-     "h": "مخاطر المحفظة",
-     "p": "تتجمع مستويات الخطورة عبر المحفظة، فلا يفاجئك العميل الأعلى خطورة أبداً."
+     "h": "جهّز تقرير الاجتماع",
+     "p": "نزّل الصفوف المختارة مع حالة كل إقرار وموعده وعدد الملاحظات المفتوحة."
     }
    ],
    "seoTitle": "برنامج ضريبي لمكاتب المحاسبة والوكلاء الضريبيين في الإمارات",
@@ -4059,7 +4058,7 @@
      "py": "1,500 درهم",
      "per": "سنوياً",
      "tag": "",
-     "d": "عدة منشآت، أو مكتب محاسبة في بدايته. سعر التأسيس مثبّت مدى اشتراكك — لأول 50 حساباً.",
+     "d": "لمكتب يدير من مكلّفين اثنين إلى خمسة. عند إدارة خمسة مكلّفين، تبلغ التكلفة السنوية 300 درهم لكل مكلّف.",
      "pop": true,
      "f": [
       "5 مكلّفين",
@@ -4067,8 +4066,7 @@
       "كل ما في الأساسية",
       "المساعد الضريبي الذكي — 50 استعلاماً يومياً",
       "ربط ميزان المراجعة بإقرار ضريبة الشركات",
-      "دعم ذو أولوية عبر البريد",
-      "سعر التأسيس مثبّت مدى الاشتراك"
+      "دعم ذو أولوية عبر البريد"
      ],
      "foot": "فوترة سنوية.",
      "wa": "مرحباً، أريد الاشتراك في خطة الاحترافية (1,500 درهم سنوياً)."
@@ -4228,7 +4226,7 @@
     "name": "مراجعة ما قبل التقديم",
     "pm": "2,500 درهم",
     "py": "2,500 درهم",
-    "d": "إقرار واحد، يقرأه إنسان قبل أن تقدّمه. تقرير مكتوب خلال 48 ساعة، وكل ملاحظة مسندة إلى مادتها.",
+    "d": "اطلب مراجعة إضافية لإقرار واحد قبل تقديمه. تأكّد معنا من نطاق المراجعة واسم المراجع وموعد التسليم قبل الدفع.",
     "cta": "احجز مراجعة",
     "link": "https://pay.ziina.com/taxcheck/D8rt-YjQc",
     "f": [
@@ -4241,7 +4239,7 @@
     ],
     "note": "مراجعة، لا تقديم. لا ترسل TaxCheck شيئاً إلى الهيئة الاتحادية للضرائب ولا تعمل وكيلاً ضريبياً عنك — أنت تراجع وتعتمد وتقدّم. والتقرير قراءة ثانية مستقلة لأرقامك مقابل التشريع المنشور."
    },
-   "serviceKicker": "يراجعها إنسان",
+   "serviceKicker": "خدمة مراجعة الإقرارات",
    "ctaWa": "اشترك بـ",
    "howToPay": "اطلب الاشتراك هنا أو عبر واتساب. نتحقق من بيانات شركتك، ونرسل لك رابط دفع آمن، ثم نفعّل حسابك.",
    "howToPayBank": "اطلب الاشتراك هنا أو عبر واتساب. نتحقق من بيانات شركتك ونرسل لك الفاتورة، ثم تدفع بتحويل بنكي أو برابط دفع آمن، ونفعّل حسابك.",
