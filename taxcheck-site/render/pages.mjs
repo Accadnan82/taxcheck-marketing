@@ -98,23 +98,35 @@ export function renderACC({ lang, t, x, data }) {
   const a = t.acc;
   const rows = data.taxpayers.map((tp) => `<tr data-name="${attr(t.tpNames[tp.id].toLowerCase())}" data-risk="${tp.risk}"><td><input type="checkbox" aria-label="${attr(t.tpNames[tp.id])}"></td><td><b>${esc(t.tpNames[tp.id])}</b></td><td>${esc(t.taxType[tp.type])}</td><td>${esc(t.period[tp.period])}</td><td class="num">${esc(fmtDate(lang, tp.due))}</td><td>${badge(tp.status, t.status[tp.status])}</td><td>${esc(t.reviewers[tp.id])}</td><td>${badge(tp.risk, t.risk[tp.risk])}</td><td class="num">${tp.open}</td></tr>`).join('');
   const cal = [...data.taxpayers].sort((p, q) => p.due.localeCompare(q.due)).map((tp) => `<div class="ev ${tp.status === 'overdue' ? 'bad' : tp.risk === 'high' ? 'warn' : ''} rv" data-rv><div class="dt">${esc(fmtDay(lang, tp.due))}</div><div class="who">${esc(t.tpNames[tp.id])}</div><div class="what">${esc(t.taxType[tp.type])} · ${esc(t.period[tp.period])}</div></div>`).join('');
-  return pageHero({ kicker: a.kicker, title: esc(a.title), sub: a.sub, ctas: `<a class="btn btn-gold btn-lg" href="${APP_URL}">${esc(t.ctaDemo)} ${icons.arrow(18)}</a><a class="btn btn-ghost btn-lg" href="${href(lang, 'demo')}">${esc(t.labels.demo)}</a>` }) + `
+  const ar = lang === 'ar';
+  const reviewOptions = [...new Set(Object.values(t.reviewers))].map(name => `<option>${esc(name)}</option>`).join('');
+  return pageHero({ kicker: a.kicker, title: esc(a.title), sub: a.sub, ctas: `<a class="btn btn-gold btn-lg" href="#book">${ar ? 'جرّب لوحة العملاء' : 'Try the sample portfolio'} ${icons.arrow(18)}</a><a class="btn btn-ghost btn-lg" href="${href(lang, 'demo')}">${ar ? 'اطلب عرضاً لمكتبك' : 'Request a firm demo'}</a>` }) + `
 <section style="padding-top:20px">
   <div class="wrap">
-    <div class="frame rv" data-rv id="book">${frameBar(t, t.labels.accountants)}
+    <div class="frame rv" data-rv id="book" tabindex="-1">${frameBar(t, t.labels.accountants)}
       <div class="fbody">
+        <div class="book-intro">
+          <div><strong>${ar ? 'ابدأ بالملفات الأعلى خطورة' : 'Start with high-risk returns'}</strong>
+          <p class="note">${ar ? 'التغييرات تجريبية وتُمسح عند تحديث الصفحة. لا تُرسل رسائل إلى العملاء.' : 'Changes reset on refresh. No client emails are sent.'}</p></div>
+          <button type="button" class="btn btn-ghost" id="tpHigh" aria-pressed="false">${ar ? 'المخاطر المرتفعة فقط' : 'High risk only'}</button>
+        </div>
         <div class="toolbar">
           <label class="search">${icons.search(16)}<input type="search" id="tpSearch" placeholder="${attr(a.searchPh)}" aria-label="${attr(a.searchPh)}"></label>
           <select id="tpFilter" aria-label="${attr(a.filterAll)}"><option value="">${esc(a.filterAll)}</option><option value="high">${esc(t.risk.high)}</option><option value="med">${esc(t.risk.med)}</option><option value="low">${esc(t.risk.low)}</option></select>
-          <span class="sel" id="tpSel"><b>0</b> ${esc(a.selected)}</span>
+          <span class="sel" id="tpSel" aria-live="polite"><b>0</b> ${esc(a.selected)}</span>
+          <select id="tpReviewer" aria-label="${esc(a.cols[6])}"><option value="">${ar ? 'اختر المراجع' : 'Choose reviewer'}</option>${reviewOptions}</select>
           <button type="button" class="btn btn-ghost" id="tpAssign" disabled>${esc(a.actAssign)}</button>
           <button type="button" class="btn btn-teal" id="tpExport" disabled>${icons.download(16)} ${esc(a.actExport)}</button>
-          <span class="toast" id="tpToast">${esc(a.exportDone)}</span>
+          <span class="toast" role="status" id="tpToast">${esc(a.exportDone)}</span>
         </div>
-        <div class="tbl-wrap"><table class="tbl" id="tpTable"><thead><tr>${a.cols.map((c, i) => `<th${i === 8 ? ' class="num"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table><div class="empty" id="tpEmpty" hidden>${esc(a.empty)}</div></div>
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="${esc(a.title)}"><table class="tbl" id="tpTable"><thead><tr>${a.cols.map((c, i) => `<th${i === 8 ? ' class="num"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table><div class="empty" id="tpEmpty" hidden>${esc(a.empty)}</div></div>
       </div>
     </div>
-    ${sampleNote(t, t.pages.product.note)}
+    <div class="firm-offer">
+      <div><h2>${ar ? 'كم مكلّفاً يدير مكتبك؟' : 'How many taxpayers does your firm manage?'}</h2>
+      <p>${ar ? 'قارن تكلفة الباقات السنوية أو اطلب عرضاً يناسب مكتبك.' : 'Compare annual plans or ask for a walkthrough for your team.'}</p></div>
+      <div class="firm-options">${t.pricing.plans.slice(1).map((pl,i)=>`<a href="${href(lang,'pricing')}#plan-${i+1}"><span>${esc(pl.f[0])}</span><strong>${esc(pl.name)}</strong><span>${esc(pl.pm)} ${ar ? 'سنوياً' : 'per year'}</span></a>`).join('')}</div>
+    </div>
   </div>
 </section>
 <section style="padding-top:0">
@@ -125,7 +137,7 @@ export function renderACC({ lang, t, x, data }) {
 </section>
 <section style="padding-top:0">
   <div class="wrap grid g3">${a.workflow.map((w, i) => `<div class="card spot rv" data-rv><div class="ic">${[icons.users(20), icons.doc(20), icons.chart(20)][i]}</div><h3>${esc(w.h)}</h3><p>${esc(w.p)}</p></div>`).join('')}</div>
-</section>` + ctaBand(lang, t, t.home.workflow.title, t.home.workflow.p, t.ctaDemo, APP_URL, t.labels.demo, href(lang, 'demo'));
+</section>` + ctaBand(lang, t, ar ? 'جرّب مراجعة إقرار مع فريقك' : 'Review a return with your team', ar ? 'نستخدم بيانات افتراضية في العرض. لا حاجة إلى ملفات عملائك.' : 'We use sample data for the demo. No client documents needed.', t.labels.demo, href(lang, 'demo'), t.ctaDemo, APP_URL);
 }
 
 // ---------------- Dashboard ----------------
