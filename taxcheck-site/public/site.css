@@ -666,3 +666,14 @@ html[lang="ar"] .timeline .t { letter-spacing: 0; }
 #book .toolbar .toast {flex-basis:100%}
 #book .toolbar .btn {transition:background .15s,color .15s;transform:none}
 #book .toolbar .btn:hover {transform:none}
+
+.operator-proof {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:16px 32px; padding:22px clamp(16px,3vw,36px); scroll-margin-top:96px;
+  background:#102435; color:#f4fafb; border:1px solid #335063; border-radius:16px;
+  font-size:15px; line-height:1.75; margin-block:24px;
+}
+.operator-proof strong { font-size:17px }
+.operator-proof p { color:#d5e0e8; margin:2px 0 }
+.operator-proof b { color:white; letter-spacing:.06em }
+.operator-proof a { color:#7de6d9; text-decoration:underline; text-underline-offset:4px }
