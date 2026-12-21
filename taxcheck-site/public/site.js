@@ -71,7 +71,7 @@
       }
       if (manual) {
         heading.focus({ preventScroll: true });
-        $('#lesson', academy).scrollIntoView({block:'start'});
+        $('#lesson', academy).scrollIntoView({block:'start', behavior: 'instant'});
         if (!link.parentElement.hidden) {
           var list = link.parentElement.parentElement;
           list.scrollTop += link.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 3;

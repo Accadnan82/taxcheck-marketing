@@ -43,7 +43,7 @@ export function renderAcademy({ lang }) {
         <div class="ac-stage" id="lesson">
           <video controls playsinline preload="metadata" width="1080" height="1350" aria-labelledby="ac-title" aria-describedby="ac-steps" src="${url(lessons[0].id)}"></video>
           <div class="ac-info">
-            <p class="ac-kicker"><span data-number>01</span> / 20</p>
+            <p class="ac-kicker"><bdi dir="ltr"><span data-number>01</span> / 20</bdi></p>
             <h2 tabindex="-1" aria-live="polite" id="ac-title">${esc(first.title)}</h2>
             <div id="ac-steps"><ol>${first.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></div>
             <div class="ac-actions" hidden>
