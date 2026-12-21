@@ -7,6 +7,7 @@ export const PHONE_E164 = '971505523307';
 export const EMAIL = 'info@taxcheck.ae';
 export const ZIINA = 'https://pay.ziina.com/taxcheck/D8rt-YjQc';
 export const SOCIAL = {
+  youtube: 'https://www.youtube.com/@TaxCheckae',
   x: 'https://x.com/TaxcheckUAE',
   linkedin: 'https://www.linkedin.com/company/taxcheck-uae/',
   facebook: 'https://www.facebook.com/profile.php?id=61593565477591',
@@ -16,7 +17,7 @@ export let ASSET_V = '';
 export function setAssetVersion(v) { ASSET_V = v; }
 export const GTM_ID = 'GTM-PLSJWP9C';
 
-export const ROUTES = ['home', 'product', 'ai', 'corporate-tax', 'vat', 'review', 'dashboard', 'accountants', 'businesses', 'services', 'einvoicing', 'penalty-calculator', 'challenge', 'pricing', 'demo', 'resources', 'security', 'about', 'contact', 'careers', 'privacy', 'terms', 'refund', 'disclaimer'];
+export const ROUTES = ['home', 'product', 'ai', 'corporate-tax', 'vat', 'review', 'dashboard', 'accountants', 'businesses', 'services', 'einvoicing', 'penalty-calculator', 'challenge', 'pricing', 'demo', 'academy', 'resources', 'security', 'about', 'contact', 'careers', 'privacy', 'terms', 'refund', 'disclaimer'];
 
 // URL for a route in a language. EN lives at the root, AR under /ar.
 export function href(lang, route, hash = '') {
@@ -36,9 +37,14 @@ export function fontLinks(lang) {
   return `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fam.join('&')}&display=swap">`;
 }
 
+export const academyLabel = lang => lang === 'ar' ? 'الأكاديمية' : 'Academy';
+function label(lang, t, route) {
+  return route === 'academy' ? academyLabel(lang) : t.labels[route];
+}
+
 function navLink(lang, t, route, current, cls = '') {
   const on = route === current ? ' on' : '';
-  return `<a class="${cls}${on}" href="${href(lang, route)}"${on ? ' aria-current="page"' : ''}>${esc(t.labels[route])}</a>`;
+  return `<a class="${cls}${on}" href="${href(lang, route)}"${on ? ' aria-current="page"' : ''}>${esc(label(lang, t, route))}</a>`;
 }
 
 function accountUrl(lang, mode) {
@@ -47,8 +53,9 @@ function accountUrl(lang, mode) {
 
 export function header(lang, t, route) {
   const other = lang === 'ar' ? 'en' : 'ar';
-  const nav = t.navMain.map((r) => navLink(lang, t, r, route)).join('');
-  const mnav = ['home', ...t.navMain].map((r) => navLink(lang, t, r, route)).join('');
+  const routes = [...t.navMain, 'academy'];
+  const nav = routes.map((r) => navLink(lang, t, r, route)).join('');
+  const mnav = ['home', ...routes].map((r) => navLink(lang, t, r, route)).join('');
   return `
 <div class="announce" role="region" aria-label="Notice"><div class="wrap"><span class="dot"></span><p>${esc(t.announce)} <a href="${href(lang, 'home', 'riskcheck')}">${esc(t.announceLink)} ${icons.arrow(14)}</a></p></div></div>
 <header class="hdr" id="hdr">
@@ -74,8 +81,9 @@ export function header(lang, t, route) {
 }
 
 export function footer(lang, t) {
+  const links = col => col.links.flatMap(r => r === 'resources' ? ['academy', r] : [r]);
   const cols = t.footerCols
-    .map((c) => `<div class="fcol"><h4>${esc(c.h)}</h4>${c.links.map((r) => `<a href="${href(lang, r)}">${esc(t.labels[r])}</a>`).join('')}</div>`)
+    .map((c) => `<div class="fcol"><h4>${esc(c.h)}</h4>${links(c).map((r) => `<a href="${href(lang, r)}">${esc(label(lang, t, r))}</a>`).join('')}</div>`)
     .join('');
   const others = t.gcc.others.map((o) => `<span class="jur">${esc(o)} <small>${esc(t.gcc.plannedTag)}</small></span>`).join('');
   const year = new Date().getFullYear();
@@ -90,10 +98,11 @@ export function footer(lang, t) {
           <a href="mailto:${EMAIL}">${icons.mail(16)} ${EMAIL}</a>
           <a href="https://wa.me/${PHONE_E164}" rel="noopener"><span dir="ltr">${icons.wa(16)} ${PHONE}</span></a>
         </div>
-        <div class="social">
-          <a href="${SOCIAL.linkedin}" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg></a>
-          <a href="${SOCIAL.x}" rel="noopener" aria-label="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 3h3.1l-6.8 7.8L21.8 21h-6.3l-4.9-6.4L5 21H1.9l7.3-8.3L1.5 3h6.4l4.4 5.9L17.5 3zm-1.1 16.2h1.7L6.9 4.7H5.1l11.3 14.5z"/></svg></a>
-          <a href="${SOCIAL.facebook}" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.2-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a>
+        <div class="social" role="group" aria-label="${lang === 'ar' ? 'تابع تاكس تشيك' : 'Follow TaxCheck'}">
+          <a href="${SOCIAL.youtube}" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 4c-9 0-11 .2-11 8s2 8 11 8 11-.2 11-8S21 4 12 4Zm-2.5 4.5 6 3.5-6 3.5z"/></svg><span dir="ltr">YouTube</span></a>
+          <a href="${SOCIAL.linkedin}" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg><span dir="ltr">LinkedIn</span></a>
+          <a href="${SOCIAL.x}" rel="noopener" aria-label="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 3h3.1l-6.8 7.8L21.8 21h-6.3l-4.9-6.4L5 21H1.9l7.3-8.3L1.5 3h6.4l4.4 5.9L17.5 3zm-1.1 16.2h1.7L6.9 4.7H5.1l11.3 14.5z"/></svg><span dir="ltr">X</span></a>
+          <a href="${SOCIAL.facebook}" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.2-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg><span dir="ltr">Facebook</span></a>
         </div>
       </div>
       <div class="fcols">${cols}</div>

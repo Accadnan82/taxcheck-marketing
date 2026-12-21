@@ -104,7 +104,8 @@ export function renderHome({ lang, t, x, data }) {
       </div>
       <p class="ctanote rv" data-hero>${esc(h.ctaNote)}</p>
       <div class="hero-tools"><a href="#riskcheck">${esc(t.ctaCheck)}</a>
-        <a href="${href(lang,'accountants')}">${lang === 'ar' ? 'حلول مكاتب المحاسبة' : 'For accounting firms'}</a></div>
+        <a href="${href(lang,'accountants')}">${lang === 'ar' ? 'حلول مكاتب المحاسبة' : 'For accounting firms'}</a>
+        <a href="${href(lang,'academy')}">${lang === 'ar' ? 'شاهد دروس الأكاديمية' : 'Watch Academy lessons'}</a></div>
     </div>
     ${reviewExample(lang)}
   </div>

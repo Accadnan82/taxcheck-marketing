@@ -31,6 +31,79 @@
     }
   });
 
+  // Academy. Only the selected MP4 is attached to the player.
+  var academy = $('[data-academy]');
+  if (academy) (function () {
+    var lessons = $$('[data-lesson]', academy);
+    var player = $('video', academy);
+    var heading = $('#ac-title', academy);
+    var previous = $('[data-prev]', academy);
+    var next = $('[data-next]', academy);
+    var search = $('input[type=search]', academy);
+    var current = 0;
+    var normalize = function (s) {
+      return s.toLowerCase().replace(/[\u064B-\u065F]/g, '').replace(/[إأآ]/g, 'ا').trim();
+    };
+    function choose(index, manual) {
+      if (index < 0 || index >= lessons.length) return;
+      var link = lessons[index];
+      lessons[current].removeAttribute('aria-current');
+      current = index;
+      link.setAttribute('aria-current', 'true');
+      if (player.getAttribute('src') !== link.getAttribute('href')) {
+        player.pause();
+        player.src = link.getAttribute('href');
+      }
+      heading.textContent = link.children[1].textContent;
+      $('[data-number]', academy).textContent = link.children[0].textContent;
+      $('#ac-steps', academy).replaceChildren(link.nextElementSibling.content.cloneNode(true));
+      previous.disabled = index === 0;
+      next.disabled = index === lessons.length - 1;
+      if (location.protocol !== 'file:') {
+        var url = new URL(location.href);
+        url.searchParams.set('lesson', link.dataset.lesson);
+        if (manual) history.replaceState(null, '', url.href);
+        $$('.acts .pill, .mnav-acts .pill').forEach(function (toggle) {
+          var other = new URL(toggle.href);
+          other.searchParams.set('lesson', link.dataset.lesson);
+          toggle.href = other.href;
+        });
+      }
+      if (manual) {
+        heading.focus({ preventScroll: true });
+        $('#lesson', academy).scrollIntoView({block:'start', behavior: 'instant'});
+        if (!link.parentElement.hidden) {
+          var list = link.parentElement.parentElement;
+          list.scrollTop += link.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 3;
+        }
+      }
+    }
+    lessons.forEach(function (link, i) {
+      on(link, 'click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        choose(i, true);
+      });
+    });
+    on(previous, 'click', function () { choose(current - 1, true); });
+    on(next, 'click', function () { choose(current + 1, true); });
+    on(search, 'input', function () {
+      var query = normalize(search.value);
+      var matches = 0;
+      lessons.forEach(function (link) {
+        var show = normalize(link.textContent + ' ' + link.nextElementSibling.content.textContent).includes(query);
+        link.parentElement.hidden = !show;
+        if (show) matches++;
+      });
+      $('[role=status]', academy).hidden = matches > 0;
+    });
+    var requested = new URLSearchParams(location.search).get('lesson');
+    choose(Math.max(0, lessons.findIndex(function (link) { return link.dataset.lesson === requested; })), false);
+    $('.ac-actions', academy).hidden = search.hidden = false;
+    on(player, 'ended', function () { intent('academy_lesson_finished'); });
+    on($('[data-ac-sample]', academy), 'click', function () { intent('academy_sample_click'); });
+  })();
+
   // ---------- header ----------
   var hdr = $('#hdr');
   var onScrollHdr = function () { if (hdr) hdr.classList.toggle('scrolled', window.scrollY > 24); };

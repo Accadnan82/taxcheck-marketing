@@ -2,13 +2,14 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs'
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { shell, href, ROUTES, SITE_URL, setAssetVersion } from './lib/layout.mjs';
+import { shell, href, ROUTES, SITE_URL, SOCIAL, setAssetVersion } from './lib/layout.mjs';
 import { EXTRA } from './lib/extra.mjs';
 import { renderHome } from './render/home.mjs';
 import { renderGeneric } from './render/generic.mjs';
 import { renderCT, renderVAT, renderAI, renderACC, renderDash, renderPricing, renderEinv } from './render/pages.mjs';
 import { renderDemo, renderCareers, renderContact } from './render/forms.mjs';
 import { renderCalculator } from './render/calculator.mjs';
+import { renderAcademy, academyMeta } from './render/academy.mjs';
 import { renderChallenge } from './render/challenge.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -17,12 +18,14 @@ const data = JSON.parse(readFileSync(join(root, 'content/data.json'), 'utf8'));
 const dist = join(root, 'dist');
 
 const renderers = {
+  academy: renderAcademy,
   home: renderHome, 'corporate-tax': renderCT, vat: renderVAT, ai: renderAI, accountants: renderACC, dashboard: renderDash,
   pricing: renderPricing, 'penalty-calculator': renderCalculator, challenge: renderChallenge, einvoicing: renderEinv, demo: renderDemo, careers: renderCareers, contact: renderContact,
 };
 const dictKey = { 'penalty-calculator': 'calc', 'corporate-tax': 'ct', accountants: 'acc', dashboard: 'dash', einvoicing: 'einv' };
 
-function meta(t, route) {
+function meta(t, route, lang) {
+  if (route === 'academy') return academyMeta(lang);
   // SEO: a page dictionary may carry seoTitle (search phrase first, brand appended here)
   // and seoDesc. Without them the visible H1 / lede are used as before.
   const d = route === 'home' ? t.home : (t[dictKey[route] || route] || t.pages[route]);
@@ -43,11 +46,11 @@ for (const lang of ['en', 'ar']) {
   for (const route of ROUTES) {
     const render = renderers[route] || renderGeneric;
     const body = render({ lang, t, x, data, route });
-    const { title, description, titleFull } = meta(t, route);
+    const { title, description, titleFull } = meta(t, route, lang);
     const jsonLd = route === 'home' ? {
       '@context': 'https://schema.org', '@type': 'Organization', name: 'TaxCheck', url: SITE_URL, logo: SITE_URL + '/apple-touch-icon.png',
       email: 'info@taxcheck.ae', telephone: '+971505523307', address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' },
-      sameAs: ['https://x.com/TaxcheckUAE', 'https://www.linkedin.com/company/taxcheck-uae/'],
+      sameAs: Object.values(SOCIAL),
     } : null;
     const html = shell({ lang, route, t, title, description, body, jsonLd, titleFull });
     const path = href(lang, route);
