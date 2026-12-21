@@ -1,0 +1,422 @@
+[
+  {
+    "id": "01-Add-client",
+    "en": {
+      "title": "Add a client",
+      "steps": [
+        "Open Taxpayers and select Add.",
+        "Enter a name you can find later.",
+        "Choose the entity type and emirate.",
+        "Save, then find the client in the list."
+      ]
+    },
+    "ar": {
+      "title": "إضافة عميل",
+      "steps": [
+        "افتح «دافعو الضرائب» واختر «إضافة».",
+        "اكتب اسماً يسهل البحث عنه لاحقاً.",
+        "اختر نوع المنشأة والإمارة.",
+        "اضغط «حفظ» وتأكد من ظهور العميل في القائمة."
+      ]
+    }
+  },
+  {
+    "id": "02-Add-period",
+    "en": {
+      "title": "Add a tax period",
+      "steps": [
+        "Select the client to enable Add.",
+        "Choose the tax type for this period.",
+        "Enter the start and end dates.",
+        "Leave the due date blank for automatic calculation. Save."
+      ]
+    },
+    "ar": {
+      "title": "إضافة فترة ضريبية",
+      "steps": [
+        "اختر العميل أولاً ليتفعّل زر الإضافة.",
+        "حدّد نوع الضريبة لهذه الفترة.",
+        "أدخل تاريخ بداية الفترة ونهايتها.",
+        "اترك موعد الاستحقاق فارغاً للحساب التلقائي، ثم احفظ."
+      ]
+    }
+  },
+  {
+    "id": "03-Filing-profile",
+    "en": {
+      "title": "Complete a filing profile",
+      "steps": [
+        "Find the client and open Filing profile.",
+        "Check the legal name against the licence.",
+        "Enter the licence number and check its expiry.",
+        "Check the remaining sections before saving."
+      ]
+    },
+    "ar": {
+      "title": "استكمال ملف التقديم",
+      "steps": [
+        "افتح ملف التقديم من صفّ العميل.",
+        "طابق الاسم القانوني مع الرخصة.",
+        "أدخل رقم الرخصة وراجع تاريخ انتهائها.",
+        "راجع بقية أقسام الملف قبل الحفظ."
+      ]
+    }
+  },
+  {
+    "id": "04-Start-VAT",
+    "en": {
+      "title": "Start a VAT return",
+      "steps": [
+        "Choose the client in Select Period.",
+        "Pick a VAT period. Create one first if the list is empty.",
+        "Find the emirate in Standard Supplies.",
+        "Enter the sample amount and review the calculated VAT."
+      ]
+    },
+    "ar": {
+      "title": "بدء إقرار القيمة المضافة",
+      "steps": [
+        "حدّد العميل في خطوة اختيار الفترة.",
+        "اختر فترة للقيمة المضافة. إذا لم تجدها، أضفها أولاً.",
+        "ابحث عن الإمارة ضمن التوريدات القياسية.",
+        "أدخل مبلغ المثال وراجع الضريبة المحسوبة."
+      ]
+    }
+  },
+  {
+    "id": "05-Invoice-batch",
+    "en": {
+      "title": "Create an invoice batch",
+      "steps": [
+        "Select the client and period.",
+        "Give the batch a clear title.",
+        "Identify the source. These invoices came from suppliers.",
+        "Create the batch to open the upload area."
+      ]
+    },
+    "ar": {
+      "title": "إنشاء دفعة فواتير",
+      "steps": [
+        "حدّد العميل والفترة.",
+        "سمِّ الدفعة حتى يسهل تمييزها.",
+        "حدّد مصدر الفواتير. فواتير المثال واردة من الموردين.",
+        "أنشئ الدفعة لفتح منطقة رفع الفواتير."
+      ]
+    }
+  },
+  {
+    "id": "06-Invoice-upload",
+    "en": {
+      "title": "Upload invoices",
+      "steps": [
+        "Open the batch and find Add invoices.",
+        "Choose a sample PDF under 10 MB.",
+        "Select this only if every page is a separate invoice.",
+        "Upload, then review any fields flagged for checking."
+      ]
+    },
+    "ar": {
+      "title": "رفع الفواتير",
+      "steps": [
+        "افتح الدفعة وانتقل إلى إضافة فواتير.",
+        "اختر ملفاً تجريبياً حجمه أقل من 10 ميجابايت.",
+        "فعّل هذا الخيار فقط إذا كانت كل صفحة فاتورة مستقلة.",
+        "اضغط «رفع واستخراج» ثم راجع الحقول المعلّمة."
+      ]
+    }
+  },
+  {
+    "id": "07-Start-CT",
+    "en": {
+      "title": "Start a Corporate Tax return",
+      "steps": [
+        "First add a Corporate Tax period for the client.",
+        "Open the CT return and select the client.",
+        "Select the matching financial year.",
+        "Start with the income statement, then check the balance sheet."
+      ]
+    },
+    "ar": {
+      "title": "بدء إقرار ضريبة الشركات",
+      "steps": [
+        "أضف أولاً فترة لضريبة الشركات لهذا العميل.",
+        "افتح إقرار ضريبة الشركات واختر العميل.",
+        "اختر السنة المالية المطابقة.",
+        "ابدأ بقائمة الدخل ثم راجع الميزانية العمومية."
+      ]
+    }
+  },
+  {
+    "id": "08-Trial-balance",
+    "en": {
+      "title": "Import a trial balance",
+      "steps": [
+        "Choose the client and Corporate Tax period.",
+        "Use a trial balance in AED. Here we use Excel.",
+        "Check the imported balances against your file.",
+        "Check account mappings and answer open questions before applying."
+      ]
+    },
+    "ar": {
+      "title": "استيراد ميزان المراجعة",
+      "steps": [
+        "اختر العميل وفترة ضريبة الشركات.",
+        "جهّز ميزان المراجعة بالدرهم. نستخدم هنا ملف إكسل.",
+        "طابق أرصدة الحسابات المستوردة مع الملف.",
+        "راجع ربط الحسابات وأجب عن الأسئلة قبل التطبيق."
+      ]
+    }
+  },
+  {
+    "id": "09-Related-party",
+    "en": {
+      "title": "Add a related party",
+      "steps": [
+        "Select the taxpayer whose register you want to update.",
+        "Enter the party name and select its recorded type.",
+        "Describe the relationship and enter the ownership share.",
+        "Check the details and add the party to the register."
+      ]
+    },
+    "ar": {
+      "title": "إضافة طرف ذي علاقة",
+      "steps": [
+        "اختر دافع الضرائب الذي تريد تحديث سجله.",
+        "أدخل اسم الطرف واختر نوعه حسب السجلات.",
+        "حدّد العلاقة وأدخل نسبة الملكية.",
+        "راجع التفاصيل ثم أضف الطرف إلى السجل."
+      ]
+    }
+  },
+  {
+    "id": "10-Registry",
+    "en": {
+      "title": "Find a return",
+      "steps": [
+        "Start in the registry and filter by return type.",
+        "Compare the client and period before opening a row.",
+        "Open the matching return to review the details.",
+        "To export the filtered list, return to the registry and choose CSV."
+      ]
+    },
+    "ar": {
+      "title": "البحث عن إقرار",
+      "steps": [
+        "افتح سجل الإقرارات وحدّد نوع الإقرار.",
+        "طابق اسم العميل والفترة قبل فتح الصف.",
+        "افتح الإقرار المطابق لمراجعة تفاصيله.",
+        "لتصدير القائمة المفلترة ارجع إلى السجل واختر التصدير."
+      ]
+    }
+  },
+  {
+    "id": "11-Documents",
+    "en": {
+      "title": "Find supporting documents",
+      "steps": [
+        "Choose which documents to display.",
+        "Filter by client to narrow the results.",
+        "Include replaced versions only if needed.",
+        "Check the filename and open the document."
+      ]
+    },
+    "ar": {
+      "title": "العثور على مستندات الإقرار",
+      "steps": [
+        "حدّد نوع المستندات التي تريد عرضها.",
+        "اختر العميل لحصر النتائج في ملفه.",
+        "فعّل هذا الخيار إذا احتجت إلى النسخ المستبدلة.",
+        "تحقّق من اسم الملف ثم افتح المستند."
+      ]
+    }
+  },
+  {
+    "id": "12-Retro-audit",
+    "en": {
+      "title": "Review earlier returns",
+      "steps": [
+        "Select the client to review.",
+        "Set the range using period end dates.",
+        "Check the range and run the review.",
+        "Compare returns scanned with findings. These counts are different measures."
+      ]
+    },
+    "ar": {
+      "title": "تدقيق إقرارات سابقة",
+      "steps": [
+        "حدّد العميل المطلوب تدقيق إقراراته.",
+        "حدّد النطاق بحسب تواريخ انتهاء الفترات.",
+        "راجع النطاق ثم شغّل التدقيق.",
+        "ميّز بين عدد الإقرارات المفحوصة وعدد النتائج."
+      ]
+    }
+  },
+  {
+    "id": "13-Dashboard-filter",
+    "en": {
+      "title": "Check upcoming deadlines",
+      "steps": [
+        "Start with one client on the dashboard.",
+        "Filter for VAT returns.",
+        "Choose the next 30 days to narrow the view.",
+        "Clear the filters to see all clients again."
+      ]
+    },
+    "ar": {
+      "title": "متابعة المواعيد القريبة",
+      "steps": [
+        "ابدأ باختيار عميل من لوحة القيادة.",
+        "اختر إقرارات القيمة المضافة فقط.",
+        "اعرض الاستحقاقات خلال الثلاثين يوماً القادمة.",
+        "امسح الفلاتر لعرض جميع العملاء من جديد."
+      ]
+    }
+  },
+  {
+    "id": "14-Dashboard-layout",
+    "en": {
+      "title": "Arrange your dashboard",
+      "steps": [
+        "Choose Customize to adjust the layout.",
+        "Focus a widget and use the arrow keys to move it.",
+        "Hold Shift and use the arrows to resize it.",
+        "Check the new layout and select Done."
+      ]
+    },
+    "ar": {
+      "title": "ترتيب لوحة القيادة",
+      "steps": [
+        "اضغط «تخصيص» لتعديل التخطيط.",
+        "حدّد بطاقة ثم استخدم أسهم لوحة المفاتيح لنقلها.",
+        "اضغط Shift مع الأسهم لتغيير حجم البطاقة.",
+        "راجع ترتيب البطاقات ثم اضغط «تم»."
+      ]
+    }
+  },
+  {
+    "id": "15-Report-builder",
+    "en": {
+      "title": "Build a report",
+      "steps": [
+        "Start a new report and name it.",
+        "Tick the sections you need. Use the arrows to reorder them.",
+        "Set the return type and deadline filters.",
+        "Check the preview and save the report."
+      ]
+    },
+    "ar": {
+      "title": "تصميم تقرير",
+      "steps": [
+        "أنشئ تقريراً جديداً وسمّه.",
+        "اختر الأقسام المطلوبة ورتّبها بالأسهم.",
+        "حدّد نوع الإقرار وموعد الاستحقاق.",
+        "تحقّق من المعاينة ثم احفظ التقرير."
+      ]
+    }
+  },
+  {
+    "id": "16-Report-export",
+    "en": {
+      "title": "Export a saved report",
+      "steps": [
+        "Select the saved report you want to share.",
+        "Check the scope in the preview.",
+        "Choose Excel for a spreadsheet.",
+        "For a PDF, open the print dialog and choose Save as PDF."
+      ]
+    },
+    "ar": {
+      "title": "تصدير تقرير محفوظ",
+      "steps": [
+        "اختر التقرير المطلوب من التقارير المحفوظة.",
+        "راجع نطاق البيانات في المعاينة.",
+        "للعمل على جدول بيانات، اختر إكسل.",
+        "للحفظ بصيغة PDF افتح الطباعة واختر الحفظ كملف PDF."
+      ]
+    }
+  },
+  {
+    "id": "17-Advisor",
+    "en": {
+      "title": "Ask a general question",
+      "steps": [
+        "Start with a general question. Leave out client details.",
+        "Use a question without a name or tax number.",
+        "Questions go to an external AI provider. Check the wording first.",
+        "Verify the answer against an official source before using it."
+      ]
+    },
+    "ar": {
+      "title": "طرح سؤال عام",
+      "steps": [
+        "ابدأ بسؤال عام من دون أي بيانات تخص العميل.",
+        "اكتب السؤال من دون اسم أو رقم ضريبي.",
+        "يُرسل السؤال لمزوّد ذكاء اصطناعي خارجي. راجعه أولاً.",
+        "تحقّق من الإجابة بالرجوع إلى مصدر رسمي قبل استخدامها."
+      ]
+    }
+  },
+  {
+    "id": "18-Audit-chain",
+    "en": {
+      "title": "Verify the audit chain",
+      "steps": [
+        "Open the audit trail and locate the event.",
+        "Match the event number with its time and hash.",
+        "Run the chain check.",
+        "Read the result and event count. This is a sample result."
+      ]
+    },
+    "ar": {
+      "title": "التحقق من سلسلة التدقيق",
+      "steps": [
+        "افتح سجل التدقيق وحدّد الحدث المطلوب.",
+        "طابق رقم الحدث مع توقيته وبصمته.",
+        "اضغط زر التحقق من السلسلة.",
+        "راجع النتيجة وعدد الأحداث. هذه نتيجة توضيحية."
+      ]
+    }
+  },
+  {
+    "id": "19-Expense-category",
+    "en": {
+      "title": "Add an expense category",
+      "steps": [
+        "Find Expense categories in Settings.",
+        "Enter a category name that your team will recognise.",
+        "Press Add and check the list for the new entry.",
+        "Find the category in the VAT expense list for Box 9."
+      ]
+    },
+    "ar": {
+      "title": "إضافة فئة مصروفات",
+      "steps": [
+        "افتح الإعدادات وانتقل إلى فئات المصروفات.",
+        "اكتب اسماً واضحاً للفئة يسهل على الفريق تمييزه.",
+        "اضغط «إضافة» وتحقّق من ظهور الفئة في القائمة.",
+        "ستجد الفئة في قائمة مصروفات الصندوق 9 بإقرار القيمة المضافة."
+      ]
+    }
+  },
+  {
+    "id": "20-Portfolio",
+    "en": {
+      "title": "Which file needs a reviewer?",
+      "steps": [
+        "Try the six sample clients. Filter for high risk only.",
+        "Seven open items. A reviewer is already assigned.",
+        "Only five here, but the action is overdue and nobody is assigned.",
+        "Select Oasis Tech and assign a reviewer. Try it without client files."
+      ]
+    },
+    "ar": {
+      "title": "أيّ ملف يحتاج إلى مراجع؟",
+      "steps": [
+        "من بين ستة ملفات تجريبية، اعرض الملفات عالية المخاطر فقط.",
+        "سبعة بنود مفتوحة، والملف قيد المراجعة بالفعل.",
+        "هنا خمسة بنود فقط، لكن الإجراء متأخر ولا يوجد مراجع.",
+        "اختر ملف أواسيس وعيّن مراجعاً. جرّبها من دون ملفات عملاء."
+      ]
+    }
+  }
+]
