@@ -17,7 +17,7 @@ export let ASSET_V = '';
 export function setAssetVersion(v) { ASSET_V = v; }
 export const GTM_ID = 'GTM-PLSJWP9C';
 
-export const ROUTES = ['home', 'product', 'ai', 'corporate-tax', 'vat', 'review', 'dashboard', 'accountants', 'businesses', 'services', 'einvoicing', 'penalty-calculator', 'challenge', 'pricing', 'demo', 'academy', 'resources', 'security', 'about', 'contact', 'careers', 'privacy', 'terms', 'refund', 'disclaimer'];
+export const ROUTES = ['home', 'product', 'ai', 'corporate-tax', 'vat', 'review', 'dashboard', 'accountants', 'businesses', 'services', 'einvoicing', 'penalty-calculator', 'challenge', 'pricing', 'demo', 'academy', 'tax-watch', 'resources', 'security', 'about', 'contact', 'careers', 'privacy', 'terms', 'refund', 'disclaimer'];
 
 // URL for a route in a language. EN lives at the root, AR under /ar.
 export function href(lang, route, hash = '') {
@@ -39,6 +39,7 @@ export function fontLinks(lang) {
 
 export const academyLabel = lang => lang === 'ar' ? 'الأكاديمية' : 'Academy';
 function label(lang, t, route) {
+  if (route === 'tax-watch') return lang === 'ar' ? 'المرصد الضريبي' : 'Tax Watch';
   return route === 'academy' ? academyLabel(lang) : t.labels[route];
 }
 
@@ -53,7 +54,7 @@ function accountUrl(lang, mode) {
 
 export function header(lang, t, route) {
   const other = lang === 'ar' ? 'en' : 'ar';
-  const routes = [...t.navMain, 'academy'];
+  const routes = [...t.navMain, 'academy', 'tax-watch'];
   const nav = routes.map((r) => navLink(lang, t, r, route)).join('');
   const mnav = ['home', ...routes].map((r) => navLink(lang, t, r, route)).join('');
   return `
@@ -81,7 +82,7 @@ export function header(lang, t, route) {
 }
 
 export function footer(lang, t) {
-  const links = col => col.links.flatMap(r => r === 'resources' ? ['academy', r] : [r]);
+  const links = col => col.links.flatMap(r => r === 'resources' ? ['academy', 'tax-watch', r] : [r]);
   const cols = t.footerCols
     .map((c) => `<div class="fcol"><h4>${esc(c.h)}</h4>${links(c).map((r) => `<a href="${href(lang, r)}">${esc(label(lang, t, r))}</a>`).join('')}</div>`)
     .join('');
@@ -157,6 +158,7 @@ export function shell({ lang, route, t, title, description, body, jsonLd, titleF
 <link rel="icon" href="/favicon.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${fontLinks(lang)}
+<link rel="alternate" type="application/rss+xml" title="TaxCheck" href="${href(lang, 'tax-watch.xml')}">
 <link rel="stylesheet" href="/site.css?v=${ASSET_V}">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
 </head>
