@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>TaxCheck UAE · Tax Watch</title>
+<style>body{background:#07111c;color:white;font:18px/1.65 system-ui;max-width:34rem;margin:14vh auto;padding:24px}button{background:#ffd27a;border:0;border-radius:12px;padding:12px 24px;font:inherit;cursor:pointer}a{color:#7debe2}</style></head>
+<body><b>TaxCheck UAE</b><h1></h1><p role="status"></p><button hidden></button><p><a href="/tax-watch">Tax Watch</a></p>
+<script>
+const [lang,action,token]=location.hash.slice(1).split('/');
+history.replaceState(null,'',location.pathname);
+const ar=lang==='ar',stop=action==='stop',t=(en,arabic)=>ar?arabic:en;
+const get=q=>document.querySelector(q),btn=get('button'),statusLine=get('[role=status]');
+document.documentElement.dir=ar?'rtl':'ltr';
+document.documentElement.lang=ar?'ar':'en';
+get('a').href=ar?'/ar/tax-watch':'/tax-watch';
+get('a').textContent=t('Open Tax Watch','افتح المرصد الضريبي');
+get('h1').textContent=t('Tax Watch alerts','تنبيهات المرصد الضريبي');
+if(token&&(stop||action==='confirm')){
+  btn.hidden=false;
+  btn.textContent=stop?t('Unsubscribe','إلغاء الاشتراك'):t('Confirm my subscription','تأكيد اشتراكي');
+  btn.onclick=async()=>{
+    btn.disabled=true;
+    try{
+      const r=await fetch('/api/tax-watch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,token})});
+      if(!r.ok||!(await r.json()).ok)throw Error();
+      btn.hidden=true;
+      statusLine.textContent=stop?t('Unsubscribed.','أُلغي اشتراكك.'):t('Confirmed. You will receive tax alerts.','تم تأكيد اشتراكك في التنبيهات الضريبية.');
+    }catch{btn.disabled=false;statusLine.textContent=t('Unable to verify. The link may have expired or already been used. Contact info@taxcheck.ae.','تعذّر التحقق. قد يكون الرابط منتهياً أو مستخدماً. تواصل مع info@taxcheck.ae.');}
+  };
+}else{statusLine.textContent='Open the link in your email. افتح الرابط الوارد في بريدك.';}
+</script></body></html>

@@ -1138,7 +1138,7 @@
      },
      {
       "h": "When you contact us",
-      "p": "Resend handles form emails and confirmations. Demo and subscription requests may also be recorded in HubSpot, including contact details, company and message. The general contact form skips this CRM step. We use Google Tag Manager for site interactions. WhatsApp links open an external service. Please omit tax records and payment details."
+      "p": "Resend handles form emails, confirmations and optional Tax Watch alerts. We store the email, language, consent and delivery records in Supabase until you unsubscribe. Pending links expire after 24 hours. We use a temporary hashed network identifier for rate limiting. Demo and subscription requests may also be recorded in HubSpot, including contact details, company and message. The general contact form skips this CRM step. We use Google Tag Manager for site interactions. WhatsApp links open an external service. Please omit tax records and payment details."
      },
      {
       "h": "Where it is held",
@@ -3508,7 +3508,7 @@
      },
      {
       "h": "عند التواصل معنا",
-      "p": "نعتمد على Resend لإرسال رسائل النماذج وتأكيداتها. قد تُحفظ طلبات العرض والاشتراك في HubSpot مع بيانات التواصل والشركة والرسالة. يتجاوز نموذج التواصل العام هذه الخطوة. نستخدم Google Tag Manager لتتبّع التفاعلات على الموقع. تفتح روابط واتساب خدمة خارجية. يرجى عدم إرسال سجلات ضريبية أو بيانات الدفع."
+      "p": "نعتمد على Resend لإرسال رسائل النماذج والتأكيدات وتنبيهات المرصد الاختيارية. نحفظ البريد واللغة وسجل الموافقة والإرسال في Supabase حتى إلغاء الاشتراك. تنتهي صلاحية رابط التأكيد بعد 24 ساعة. نستخدم بصمة مؤقتة لعنوان الشبكة للحد من إساءة الاستخدام. قد تُحفظ طلبات العرض والاشتراك في HubSpot مع بيانات التواصل والشركة والرسالة. يتجاوز نموذج التواصل العام هذه الخطوة. نستخدم Google Tag Manager لتتبّع التفاعلات على الموقع. تفتح روابط واتساب خدمة خارجية. يرجى عدم إرسال سجلات ضريبية أو بيانات الدفع."
      },
      {
       "h": "أين تُحفظ",

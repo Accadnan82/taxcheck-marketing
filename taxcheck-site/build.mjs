@@ -10,6 +10,7 @@ import { renderCT, renderVAT, renderAI, renderACC, renderDash, renderPricing, re
 import { renderDemo, renderCareers, renderContact } from './render/forms.mjs';
 import { renderCalculator } from './render/calculator.mjs';
 import { renderAcademy, academyMeta } from './render/academy.mjs';
+import { renderWatch, watchMeta, watchFeed } from './render/watch.mjs';
 import { renderChallenge } from './render/challenge.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -18,13 +19,14 @@ const data = JSON.parse(readFileSync(join(root, 'content/data.json'), 'utf8'));
 const dist = join(root, 'dist');
 
 const renderers = {
-  academy: renderAcademy,
+  academy: renderAcademy, 'tax-watch': renderWatch,
   home: renderHome, 'corporate-tax': renderCT, vat: renderVAT, ai: renderAI, accountants: renderACC, dashboard: renderDash,
   pricing: renderPricing, 'penalty-calculator': renderCalculator, challenge: renderChallenge, einvoicing: renderEinv, demo: renderDemo, careers: renderCareers, contact: renderContact,
 };
 const dictKey = { 'penalty-calculator': 'calc', 'corporate-tax': 'ct', accountants: 'acc', dashboard: 'dash', einvoicing: 'einv' };
 
 function meta(t, route, lang) {
+  if (route === 'tax-watch') return watchMeta(lang);
   if (route === 'academy') return academyMeta(lang);
   // SEO: a page dictionary may carry seoTitle (search phrase first, brand appended here)
   // and seoDesc. Without them the visible H1 / lede are used as before.
@@ -34,7 +36,7 @@ function meta(t, route, lang) {
   return { title: d.title, description: d.sub || t.notFTA };
 }
 
-setAssetVersion(createHash('sha1').update(readFileSync(join(root, 'public/site.css'))).update(readFileSync(join(root, 'public/site.js'))).digest('hex').slice(0, 8));
+setAssetVersion(createHash('sha1').update(readFileSync(join(root, 'public/site.css'))).update(readFileSync(join(root, 'public/site.js'))).update(readFileSync(join(root, 'public/tax-watch.js'))).digest('hex').slice(0, 8));
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 cpSync(join(root, 'public'), dist, { recursive: true });
@@ -57,6 +59,7 @@ for (const lang of ['en', 'ar']) {
     const outDir = join(dist, path);
     mkdirSync(outDir, { recursive: true });
     writeFileSync(join(outDir, 'index.html'), html);
+    if (route === 'tax-watch') writeFileSync(join(dist, path + '.xml'), watchFeed(lang));
     urls.push({ path, lang, route });
   }
 }
