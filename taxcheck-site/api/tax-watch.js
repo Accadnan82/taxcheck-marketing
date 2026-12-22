@@ -16,7 +16,7 @@ export default async function handler(req,res) {
     const from=process.env.DEMO_FROM_EMAIL||process.env.FROM;
     if(!secret||!key||!url||!mailKey||!from)return reply(503);
     async function db(operation,details={}) {
-      const r=await fetch(url+'/rest/v1/rpc/tax_watch_dispatch',{
+      const r=await fetch(url+'/functions/v1/tax-watch-gateway',{
         method:'POST',headers:{apikey:key,'Content-Type':'application/json'},
         body:JSON.stringify({credential:secret,operation,details}),signal:AbortSignal.timeout(6000)
       });
