@@ -60,3 +60,41 @@ fail=true;
 assert.equal(await call(request),502);
 assert.equal(ops.at(-1),'failed');
 console.log('PASS bilingual VAT, arithmetic boundaries, RSS, opt-in, unsubscribe, batch and mail failure (mock transport)');
+
+assert.match(sent[1].text,/tax-watch\/e-invoicing-269#md-269-2026/);
+assert.match(sent[1].text,/tax-watch#md-256-2026/);
+for (const lang of ['en','ar']) {
+  const prefix=lang==='ar'?'/ar':'';
+  const route=prefix+'/tax-watch/e-invoicing-269';
+  const read=path=>readFileSync('dist'+path,'utf8');
+  assert.ok(read(prefix+'/tax-watch/index.html').includes('href="'+route+'"'));
+  assert.ok(read('/sitemap.xml').includes('https://taxcheck.ae'+route+'</loc>'));
+  const rss=read(prefix+'/tax-watch.xml');
+  assert.ok(rss.includes('<link>https://taxcheck.ae'+route+'#md-269-2026</link>'));
+  const html=read(route+'/index.html');
+  assert.ok(html.includes('https://taxcheck.ae'+route+'"'));
+  assert.ok(html.includes('243-of-2025-'+(lang==='ar'?'Ar':'En')+'.pdf'));
+  const nodes={};
+  const getElementById=id=>nodes[id]??={value:'',addEventListener(_,fn){this.update=fn;}};
+  runInNewContext(read('/watch-import.js'),{document:{getElementById,documentElement:{lang}}});
+  const el=k=>nodes['imp-'+k];
+  const result=()=>el('result').textContent;
+  const check=(v,day='2027-06-30',agent='yes',reg='yes')=>{
+    el('value').value=v;el('date').value=day;el('agent').value=agent;el('registered').value=reg;
+    el('value').update();return result();
+  };
+  const yes=/conditions match|الشروط المدخلة متحققة/;
+  const review=/Complete the four|أكمل الإجابات/;
+  assert.match(result(),review);
+  el('demo').onclick();assert.match(result(),yes);
+  el('clear').onclick();assert.match(result(),review);
+  for(const amount of ['١٬٠٠٠٫٠٠','999.99','1,000','1000.00'])assert.match(check(amount),yes);
+  assert.match(check('1000.01'),/exceeds|تتجاوز/);
+  assert.match(check('1000','2027-07-01'),/after 30|بعد 30/);
+  assert.match(check('1000','2025-12-01'),/predates|يسبق/);
+  assert.match(check('1000','2027-06-30','no'),/No qualifying|خارج نطاق/);
+  assert.match(check('1000','2027-06-30','yes','no'),/not VAT registered|غير مسجّل/);
+  for(const d of [['1000',''],['1000','2027-06-30',''],['1000','2027-06-30','yes',''],['']])assert.match(check(...d),review);
+  for(const v of ['-1','1,00','12.345','<b>','3e2','0'])assert.match(check(v),/positive|موجبة/);
+}
+console.log('PASS Decision 269, both languages, official PDFs, VAT status, dates, one fils, combined alert and RSS');

@@ -43,9 +43,12 @@ export default async function handler(req,res) {
         if(!person)break;
         const {id,email,lang}=person, ar=lang==='ar';
         const stop=endpoint(lang,'stop',id+'.'+sign(secret,'stop/'+id));
-        const link=site+(ar?'/ar':'')+'/tax-watch#'+issue;
-        const note=current[lang];
-        await mail(email,note.title,note.summary+'\n\n'+link+'\n\n'+(ar?'إلغاء الاشتراك':'Unsubscribe')+'\n'+stop,
+        const edition=bulletins.filter(b=>b.date===current.date);
+        const subject=edition.length===1 ? current[lang].title :
+          (ar?'مستجدات المرصد الضريبي':'Tax Watch briefing')+' · '+current.date;
+        const body=edition.map(b=>[b[lang].title,b[lang].summary,
+          site+(ar?'/ar':'')+'/'+b.route+'#'+b.id].join('\n')).join('\n\n');
+        await mail(email,subject,body+'\n\n'+(ar?'إلغاء الاشتراك':'Unsubscribe')+'\n'+stop,
           'watch/'+issue+'/'+id,stop);
         await db('accepted',{id,issue});
         sent++;

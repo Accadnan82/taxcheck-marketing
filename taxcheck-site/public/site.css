@@ -773,3 +773,14 @@ button.tw-link{background:none;border:none;padding:0;cursor:pointer;text-align:s
 @media(max-width:850px){.tw-grid,.tw-body,.tw-alert{grid-template-columns:minmax(0,1fr)}.tw-grid{padding-top:20px}.tw-intro{padding:0}.tw-limits{margin-block:18px}.tw{padding-inline:20px}}
 @media(max-width:500px){.tw-fields{grid-template-columns:minmax(0,1fr)}.tw-limits div{padding-inline:8px;font-size:14px}.tw-limits b{font-size:22px}}
 @media(max-width:360px){.hdr .acts .btn-gold{display:none}}
+.tw-news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.tw-news a{border:1px solid var(--line-2);background:var(--bg-2);border-radius:14px;padding:13px 18px}
+.tw-news a:hover,.tw-news a:focus-visible{border-color:var(--teal)}
+.tw-news span{display:block;color:var(--teal-2);font-size:14px}
+.tw-news strong{font-size:17px}
+.tw-invoice .tw-box label{margin-top:16px}
+.tw-invoice .tw-intro h1{font-size:clamp(34px,3.8vw,52px)}
+.tw-invoice .tw-limits b{font-size:clamp(22px,2vw,27px);white-space:nowrap}
+.tw-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-block:22px}
+.tw-invoice .tw-verdict{background:var(--glass);padding:16px;border-radius:10px}
+@media(max-width:680px){.tw-news{grid-template-columns:1fr;gap:8px}.tw-news a{padding:9px 14px}.tw-news strong{font-size:15px}}

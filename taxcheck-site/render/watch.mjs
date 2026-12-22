@@ -1,16 +1,19 @@
 import { href, SITE_URL, ASSET_V } from '../lib/layout.mjs';
 import { esc } from '../lib/html.mjs';
+import { invoice } from './watch-invoicing.mjs';
 import { bulletins } from '../lib/bulletins.mjs';
 
 export function watchMeta(lang) {
-  return {title:lang==='ar'?'المرصد الضريبي الإماراتي | السداد النقدي وضريبة المدخلات':'UAE Tax Watch | Cash payments and input VAT',description:bulletins[0][lang].summary};
+  return lang==='ar'
+    ? {title:'المرصد الضريبي الإماراتي',description:'تابع قرارات الفوترة الإلكترونية وضريبة القيمة المضافة. افحص شروط استثناء الاستيراد وأثر السداد النقدي على استرداد الضريبة.'}
+    : {title:'UAE Tax Watch',description:'Check UAE e-invoicing exclusions for imported goods and the impact of cash payments on input VAT recovery.'};
 }
 export function watchFeed(lang) {
   const url=SITE_URL+href(lang,'tax-watch');
   const {title,description}=watchMeta(lang);
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>
   <title>${esc(title)}</title><link>${url}</link><description>${esc(description)}</description><language>${lang}</language>
-  ${bulletins.map(b=>`<item><title>${esc(b[lang].title)}</title><description>${esc(b[lang].summary)}</description><guid>${url}#${b.id}</guid><link>${url}#${b.id}</link><pubDate>${new Date(b.date).toUTCString()}</pubDate></item>`).join('')}
+  ${bulletins.map(b=>`<item><title>${esc(b[lang].title)}</title><description>${esc(b[lang].summary)}</description><guid>${url}#${b.id}</guid><link>${SITE_URL}${href(lang,b.route,b.id)}</link><pubDate>${new Date(b.date).toUTCString()}</pubDate></item>`).join('')}
   </channel></rss>`;
 }
 export function renderWatch({lang}) {
@@ -19,6 +22,10 @@ export function renderWatch({lang}) {
   const cash=bulletins.find(b=>b.id==='md-256-2026');
   return `<div class="wrap tw">
   <div class="tw-bar"><strong>${t('UAE Tax Watch','المرصد الضريبي الإماراتي')}</strong><a href="#alerts">${t('Get alerts','اشترك بالتنبيهات')} ↓</a></div>
+  <nav class="tw-news" aria-label="${t('Decisions','القرارات')}">
+    <a href="${href(lang,invoice.route)}" id="${invoice.id}"><span>${t('E-invoicing · Decision 269','الفوترة الإلكترونية · القرار 269')}</span><strong>${t('Check the AED 1,000 import exclusion','افحص استثناء الاستيراد حتى 1,000 درهم')} ↗</strong></a>
+    <a href="#${cash.id}" aria-current="page"><span>${t('VAT · Decision 256','ضريبة القيمة المضافة · القرار 256')}</span><strong>${t('Check a cash purchase','افحص عملية شراء نقدية')} ↓</strong></a>
+  </nav>
   <article id="${cash.id}">
   <div class="tw-grid">
   <div class="tw-intro">
