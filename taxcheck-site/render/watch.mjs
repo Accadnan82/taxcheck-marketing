@@ -1,12 +1,13 @@
 import { href, SITE_URL, ASSET_V } from '../lib/layout.mjs';
 import { esc } from '../lib/html.mjs';
+import { briefs } from './watch-briefs.mjs';
 import { invoice } from './watch-invoicing.mjs';
 import { bulletins } from '../lib/bulletins.mjs';
 
 export function watchMeta(lang) {
   return lang==='ar'
-    ? {title:'المرصد الضريبي الإماراتي',description:'تابع قرارات الفوترة الإلكترونية وضريبة القيمة المضافة. افحص شروط استثناء الاستيراد وأثر السداد النقدي على استرداد الضريبة.'}
-    : {title:'UAE Tax Watch',description:'Check UAE e-invoicing exclusions for imported goods and the impact of cash payments on input VAT recovery.'};
+    ? {title:'المرصد الضريبي الإماراتي',description:'راجع مستجدات ضريبة الشركات والضريبة التكميلية والفوترة الإلكترونية وضريبة القيمة المضافة لمكاتب المحاسبة في الإمارات.'}
+    : {title:'UAE Tax Watch',description:'Review UAE corporate tax, top-up tax, e-invoicing and VAT updates for accounting firms.'};
 }
 export function watchFeed(lang) {
   const url=SITE_URL+href(lang,'tax-watch');
@@ -23,6 +24,7 @@ export function renderWatch({lang}) {
   return `<div class="wrap tw">
   <div class="tw-bar"><strong>${t('UAE Tax Watch','المرصد الضريبي الإماراتي')}</strong><a href="#alerts">${t('Get alerts','اشترك بالتنبيهات')} ↓</a></div>
   <nav class="tw-news" aria-label="${t('Decisions','القرارات')}">
+    ${briefs.map(b=>`<a href="${href(lang,b.route)}" id="${b.id}"><span>${esc(b.copy[lang].label)}</span><strong>${esc(b[lang].title)} ↗</strong></a>`).join('')}
     <a href="${href(lang,invoice.route)}" id="${invoice.id}"><span>${t('E-invoicing · Decision 269','الفوترة الإلكترونية · القرار 269')}</span><strong>${t('Check the AED 1,000 import exclusion','افحص استثناء الاستيراد حتى 1,000 درهم')} ↗</strong></a>
     <a href="#${cash.id}" aria-current="page"><span>${t('VAT · Decision 256','ضريبة القيمة المضافة · القرار 256')}</span><strong>${t('Check a cash purchase','افحص عملية شراء نقدية')} ↓</strong></a>
   </nav>

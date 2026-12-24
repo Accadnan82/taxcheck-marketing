@@ -11,6 +11,7 @@ import { renderDemo, renderCareers, renderContact } from './render/forms.mjs';
 import { renderCalculator } from './render/calculator.mjs';
 import { renderAcademy, academyMeta } from './render/academy.mjs';
 import { renderInvoicingWatch, invoice } from './render/watch-invoicing.mjs';
+import { briefs, renderBrief } from './render/watch-briefs.mjs';
 import { renderWatch, watchMeta, watchFeed } from './render/watch.mjs';
 import { renderChallenge } from './render/challenge.mjs';
 
@@ -20,6 +21,7 @@ const data = JSON.parse(readFileSync(join(root, 'content/data.json'), 'utf8'));
 const dist = join(root, 'dist');
 
 const renderers = {
+  ...Object.fromEntries(briefs.map(b => [b.route, renderBrief])),
   academy: renderAcademy, 'tax-watch': renderWatch, [invoice.route]: renderInvoicingWatch,
   home: renderHome, 'corporate-tax': renderCT, vat: renderVAT, ai: renderAI, accountants: renderACC, dashboard: renderDash,
   pricing: renderPricing, 'penalty-calculator': renderCalculator, challenge: renderChallenge, einvoicing: renderEinv, demo: renderDemo, careers: renderCareers, contact: renderContact,
@@ -27,7 +29,8 @@ const renderers = {
 const dictKey = { 'penalty-calculator': 'calc', 'corporate-tax': 'ct', accountants: 'acc', dashboard: 'dash', einvoicing: 'einv' };
 
 function meta(t, route, lang) {
-  if (route === invoice.route) return {title:invoice[lang].title, description:invoice[lang].summary};
+  const bulletin = [invoice, ...briefs].find(b => b.route === route);
+  if (bulletin) return {title:bulletin[lang].title, description:bulletin[lang].summary};
   if (route === 'tax-watch') return watchMeta(lang);
   if (route === 'academy') return academyMeta(lang);
   // SEO: a page dictionary may carry seoTitle (search phrase first, brand appended here)
@@ -47,7 +50,7 @@ const urls = [];
 for (const lang of ['en', 'ar']) {
   const t = content[lang];
   const x = EXTRA[lang];
-  for (const route of ROUTES) {
+  for (const route of [...ROUTES, ...briefs.map(b => b.route)]) {
     const render = renderers[route] || renderGeneric;
     const body = render({ lang, t, x, data, route });
     const { title, description, titleFull } = meta(t, route, lang);
