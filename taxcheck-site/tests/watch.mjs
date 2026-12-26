@@ -29,7 +29,7 @@ for(const lang of ['en','ar']){
   for(const s of ['-2','1.009','','0','8,20','NaN','<svg>'])assert.equal(check(s),'');
 }
 Object.assign(process.env,{TAX_WATCH_CONFIG:JSON.stringify({secret:'test',url:'https://test.invalid',key:'test'}),RESEND_API_KEY:'demo',FROM:'test@example.invalid',CRON_SECRET:'test'});
-let sent=[],ops=[],claim=true,fail=false;
+let sent=[],ops=[],claims=[],claim=true,fail=false,recipientLang='en';
 globalThis.fetch=async (url,opt)=>{
  const data=JSON.parse(opt.body);
  if(url==='https://api.resend.com/emails'){
@@ -38,8 +38,9 @@ globalThis.fetch=async (url,opt)=>{
  assert.ok(url.startsWith('https://test.invalid/'));
  ops.push(data.operation);
  if(data.operation==='claim'){
+   claims.push(data.details.issue);
    if(!claim)return Response.json(null);
-   claim=false;return Response.json({email:'fake@example.invalid',id:'12345678-1234-1234-1234-123456789012',lang:'en'});
+   claim=false;return Response.json({email:'fake@example.invalid',id:'12345678-1234-1234-1234-123456789012',lang:recipientLang});
  }
  return Response.json(data.operation==='request'?'send':true);
 };
@@ -61,8 +62,22 @@ assert.equal(await call(request),502);
 assert.equal(ops.at(-1),'failed');
 console.log('PASS bilingual VAT, arithmetic boundaries, RSS, opt-in, unsubscribe, batch and mail failure (mock transport)');
 
-assert.match(sent[1].text,/tax-watch\/e-invoicing-269#md-269-2026/);
-assert.match(sent[1].text,/tax-watch#md-256-2026/);
+assert.match(sent[1].text,/tax-watch#cd-195-2026/);
+assert.match(sent[1].text,/1 October 2026/);
+assert.doesNotMatch(sent[1].text,/md-269-2026|md-256-2026/);
+assert.ok(claims.every(issue=>issue==='cd-195-2026'));
+// A repeat claim after acceptance must not send another message.
+fail=false;
+const beforeRepeat=sent.length;
+assert.equal(await call({},'GET','Bearer test'),200);
+assert.equal(sent.length,beforeRepeat);
+// Separate test recipient in Arabic; live storage and transport are never used.
+claim=true;recipientLang='ar';
+assert.equal(await call({},'GET','Bearer test'),200);
+assert.equal(sent.length,beforeRepeat+1);
+assert.match(sent.at(-1).text,/1 أكتوبر 2026/);
+assert.match(sent.at(-1).text,/ar\/tax-watch#cd-195-2026/);
+assert.doesNotMatch(sent.at(-1).text,/md-269-2026|md-256-2026/);
 for (const lang of ['en','ar']) {
   const prefix=lang==='ar'?'/ar':'';
   const route=prefix+'/tax-watch/e-invoicing-269';
@@ -71,6 +86,14 @@ for (const lang of ['en','ar']) {
   assert.ok(read('/sitemap.xml').includes('https://taxcheck.ae'+route+'</loc>'));
   const rss=read(prefix+'/tax-watch.xml');
   assert.ok(rss.includes('<link>https://taxcheck.ae'+route+'#md-269-2026</link>'));
+  const watch=read(prefix+'/tax-watch/index.html');
+  assert.match(watch,/id="cd-195-2026"/);
+  assert.match(watch,/href="#cd-195-2026"/);
+  assert.ok(watch.includes('Tax-at-Zero-Rate-'+(lang==='ar'?'Ar':'En')+'.pdf'));
+  assert.ok(watch.includes('20,000 × 0% = 0 AED')&&watch.includes('20,000 × 5% = 1,000 AED'));
+  assert.equal((rss.match(/<item>/g)||[]).length,3);
+  assert.equal((rss.match(/<guid>[^<]+#cd-195-2026<\/guid>/g)||[]).length,1);
+  assert.ok(rss.includes('<link>https://taxcheck.ae'+prefix+'/tax-watch#cd-195-2026</link>'));
   const html=read(route+'/index.html');
   assert.ok(html.includes('https://taxcheck.ae'+route+'"'));
   assert.ok(html.includes('243-of-2025-'+(lang==='ar'?'Ar':'En')+'.pdf'));
@@ -97,4 +120,5 @@ for (const lang of ['en','ar']) {
   for(const d of [['1000',''],['1000','2027-06-30',''],['1000','2027-06-30','yes',''],['']])assert.match(check(...d),review);
   for(const v of ['-1','1,00','12.345','<b>','3e2','0'])assert.match(check(v),/positive|موجبة/);
 }
-console.log('PASS Decision 269, both languages, official PDFs, VAT status, dates, one fils, combined alert and RSS');
+console.log('PASS Decision 269, both languages, official PDFs, VAT status, dates, one fils, Decision 195 bilingual alert, repeat claim, example, official sources and RSS');
+
