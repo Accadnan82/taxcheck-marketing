@@ -1,5 +1,15 @@
 // Most recent first. Each new immutable id is a separate subscriber notification.
 export const bulletins = [{
+  id:'cd-195-2026', route:'tax-watch', date:'2026-12-25',
+  en: {
+    title:'Medical products and zero-rated VAT under Decision 195',
+    summary:'Cabinet Decision 195 of 2026 applies from 1 October 2026. Before closing VAT files, review product classification, Emirates Drug Establishment permits or approvals, and exclusions for supplies and imports. Check affected filed returns under the applicable correction procedures.'
+  },
+  ar: {
+    title:'المنتجات الطبية وضريبة الصفر بموجب القرار 195',
+    summary:'يسري قرار مجلس الوزراء 195 لسنة 2026 من 1 أكتوبر 2026. قبل إقفال ملفات القيمة المضافة، راجع تصنيف المنتجات وأذونات أو موافقات مؤسسة الإمارات للدواء والاستثناءات للتوريد والاستيراد. راجع الإقرارات المقدمة المتأثرة وفق إجراءات التصحيح المطبقة.'
+  }
+},{
   id:'md-269-2026', route:'tax-watch/e-invoicing-269', date:'2026-12-22',
   en: {
     title:'E-invoicing exclusions under Decision 269 of 2026',
@@ -20,3 +30,4 @@ export const bulletins = [{
     summary:'للتوريدات من 1 يناير 2027، راجع حدّي السداد النقدي قبل خصم الضريبة. 100,000 درهم للتوريد الواحد ومليون درهم خلال 12 شهراً متتالياً. يشمل القرار أيضاً ما تنوي سداده نقداً.'
   }
 }];
+

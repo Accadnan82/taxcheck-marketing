@@ -1,6 +1,7 @@
 import { href, SITE_URL, ASSET_V } from '../lib/layout.mjs';
 import { esc } from '../lib/html.mjs';
 import { invoice } from './watch-invoicing.mjs';
+import { medical, renderMedicalWatch } from './watch-medical.mjs';
 import { bulletins } from '../lib/bulletins.mjs';
 
 export function watchMeta(lang) {
@@ -23,6 +24,7 @@ export function renderWatch({lang}) {
   return `<div class="wrap tw">
   <div class="tw-bar"><strong>${t('UAE Tax Watch','المرصد الضريبي الإماراتي')}</strong><a href="#alerts">${t('Get alerts','اشترك بالتنبيهات')} ↓</a></div>
   <nav class="tw-news" aria-label="${t('Decisions','القرارات')}">
+    <a href="#${medical.id}"><span>${t('VAT · Decision 195','ضريبة القيمة المضافة · القرار 195')}</span><strong>${t('Review medical products','راجع المنتجات الطبية')} ↓</strong></a>
     <a href="${href(lang,invoice.route)}" id="${invoice.id}"><span>${t('E-invoicing · Decision 269','الفوترة الإلكترونية · القرار 269')}</span><strong>${t('Check the AED 1,000 import exclusion','افحص استثناء الاستيراد حتى 1,000 درهم')} ↗</strong></a>
     <a href="#${cash.id}" aria-current="page"><span>${t('VAT · Decision 256','ضريبة القيمة المضافة · القرار 256')}</span><strong>${t('Check a cash purchase','افحص عملية شراء نقدية')} ↓</strong></a>
   </nav>
@@ -70,6 +72,7 @@ export function renderWatch({lang}) {
   </div>
   <aside class="tw-note">${t('The decision regulates input VAT recovery. Cash remains permitted. The text does not specify the VAT basis for the limits, the treatment of mixed payments or whether a restriction applies in full or in part. We compare net and gross values for screening. Confirm uncertain cases before filing.','ينظّم القرار استرداد ضريبة المدخلات، ويبقى الدفع النقدي مسموحاً. لم يحدّد نص القرار صراحةً احتساب الحدود قبل الضريبة أو بعدها، أو معاملة الدفع المختلط، أو مدى المنع الكلي أو الجزئي. نقارن القيمتين للفحص الأولي. راجع الحالات غير المحسومة قبل التقديم.')}</aside>
   </article>
+  ${renderMedicalWatch(lang)}
   <section id="alerts" class="tw-alert">
   <div><h2>${t('Tax Watch alerts','تنبيهات المرصد الضريبي')}</h2>
   <p>${t('Receive new briefings by email in English. Confirm your address first. Unsubscribe in any message.','تصلك المستجدات بالعربية بعد تأكيد بريدك. يمكنك إلغاء الاشتراك من أي تنبيه.')}</p>
@@ -81,3 +84,4 @@ export function renderWatch({lang}) {
   <p id="tw-status" role="status"></p></form></section>
   </div><script src="/tax-watch.js?v=${ASSET_V}" defer></script>`;
 }
+
